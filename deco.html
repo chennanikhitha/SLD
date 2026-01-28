@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Decoding Test with Speech Recognition</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px 10px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      max-width: 1000px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h2, h3 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #wordList {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    #wordList li {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #007BFF;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    #wordList li:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
+
+    .charts-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      gap: 30px;
+    }
+
+    canvas {
+      max-width: 250px;
+      max-height: 250px;
+      margin: auto;
+    }
+
+    .legend-box {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .legend-item {
+      display: inline-block;
+      margin: 0 10px;
+      font-size: 14px;
+    }
+
+    .legend-color {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .green { background-color: #4CAF50; }
+    .red { background-color: #FF0000; }
+
+    .report-box {
+      margin-top: 40px;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .good {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .mild {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+
+    .alert {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Select a Level</h2>
+    <button onclick="displayWords(1)">Grade 6-7</button>
+    <button onclick="displayWords(2)">Grade 4-5</button>
+    <button onclick="displayWords(3)">Grade 1-3</button>
+
+    <h3>Click on a word to pronounce it:</h3>
+    <ul id="wordList"></ul>
+
+    <div class="charts-container">
+      <div>
+        <h3>Pie Chart Report:</h3>
+        <canvas id="reportChart"></canvas>
+        <div class="legend-box">
+          <span class="legend-item"><span class="legend-color green"></span>Correct</span>
+          <span class="legend-item"><span class="legend-color red"></span>Wrong</span>
+        </div>
+      </div>
+
+      <div>
+        <h3>Score Bar Graph:</h3>
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+
+    <div id="resultBox" class="report-box">Final report will appear here.</div>
+    <button onclick="window.location.href='Dyslexia.html'" style="padding: 6px 16px; font-size: 14px; border-radius: 5px; background-color: #141313; border: 1px solid #ccc; cursor: pointer; width: auto; display: inline-block; margin: 20px auto; text-align: center;">← Back</button>
+  </div>
+
+  <script>
+        let selectedWords = [];
+    let correctCount = 0;
+    let wrongCount = 0;
+    let attemptedWords = 0;
+    let recognition;
+    let pieChart;
+    let barChart;
+    let alertShown = false;
+
+    function checkHTTPS() {
+      if (location.protocol !== "https:" && !alertShown) {
+        alert("Microphone access requires HTTPS. Please run the app on a secure server.");
+        alertShown = true;
+      }
+    }
+
+    function displayWords(level) {
+      checkHTTPS();
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Speech Recognition is not supported in this browser.");
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      correctCount = 0;
+      wrongCount = 0;
+      attemptedWords = 0;
+      selectedWords = getRandomWords(level, 10);
+
+      const wordList = document.getElementById("wordList");
+      wordList.innerHTML = "";
+
+      selectedWords.forEach(word => {
+        const listItem = document.createElement("li");
+        listItem.textContent = word;
+        listItem.onclick = () => checkPronunciation(word, listItem);
+        wordList.appendChild(listItem);
+      });
+
+      updateCharts();
+      updateReport(); // reset report
+    }
+
+    function checkPronunciation(word, listItem) {
+  if (!recognition) return;
+
+  recognition.abort();
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    let spokenWord = event.results[0][0].transcript.trim().toLowerCase();
+    let correctWord = word.toLowerCase();
+
+    let resultIcon = document.createElement("span");
+    resultIcon.style.marginLeft = "10px";
+    resultIcon.style.fontSize = "20px";
+
+    if (spokenWord === correctWord) {
+      correctCount++;
+      resultIcon.textContent = "✅";
+      resultIcon.style.color = "green";
+    } else {
+      wrongCount++;
+      resultIcon.textContent = "❌";
+      resultIcon.style.color = "red";
+    }
+
+    // Append the result icon and disable further clicks
+    listItem.appendChild(resultIcon);
+    let feedbackText = document.createElement("div");
+feedbackText.textContent = `You said: "${spokenWord}"`;
+feedbackText.style.fontSize = "14px";
+feedbackText.style.marginTop = "4px";
+feedbackText.style.color = "#555";
+listItem.appendChild(feedbackText);
+
+    listItem.style.pointerEvents = "none";
+
+    attemptedWords++;
+    updateCharts();
+    updateReport();
+  };
+
+  recognition.onerror = function(event) {
+    alert("Speech recognition error: " + event.error);
+  };
+}
+
+
+    function getRandomWords(level, num) {
+      const wordLists = {
+        1: ["banana", "bottle", "butter", "carrot", "candle", "cherry", "cotton", "dinner", "donkey", "farmer",
+    "finger", "garden", "golden", "hammer", "honey", "kettle", "kitten", "ladder", "lantern", "letter",
+    "market", "monkey", "mother", "napkin", "noodle", "orange", "peanut", "pencil", "pepper", "pickle",
+    "rabbit", "rocket", "school", "shadow", "silver", "sister", "sponge", "stable", "summer", "sunset",
+    "tunnel", "turkey", "window", "yellow", "branch", "beetle", "bridge", "bucket", "butter", "button",
+    "camera", "cattle", "circle", "cookie", "dancer", "desert", "doodle", "farmer", "feather", "fiddle",
+    "forest", "frozen", "goblet", "guitar", "hunter", "insect", "jacket", "jigsaw", "jungle", "kitten",
+    "lumber", "muffin", "napkin", "needle", "object", "outfit", "paddle", "pickle", "pigeon", "pocket",
+    "purple", "quiver", "rescue", "rocket", "saddle", "singer", "soccer", "sudden", "summer", "temple",
+    "turtle", "urgent", "velvet", "wander", "window", "yogurt", "zebra", "breeze", "bunker", "castle",
+    "cradle", "doodle", "engine", "fabric", "filter", "gutter", "honest", "impact", "jigsaw", "kitten",
+    "ladder", "legend", "magnet", "muffin", "nectar", "noodle", "outlet", "pencil", "quaint", "ranger",
+    "rescue", "silent", "soccer", "trophy", "urgent", "violet", "wander", "whistle", "yellow", "zipper",
+    "anchor", "beetle", "bubble", "cactus", "circle", "cookie", "cotton", "digger", "dragon", "eleven",
+    "empire", "feather", "garlic", "hamlet", "hazard", "icicle", "influx", "jungle", "kneel", "lantern",
+    "lobster", "magnet", "muffin", "nickel", "orchid", "paddle", "pickle", "quiver", "ranger", "subway",
+    "turkey", "umpire", "violet", "wander", "xenon", "yellow", "zipper", "beetle", "cactus", "dragon",
+    "eleven", "feather", "garlic", "hamlet", "icicle", "jungle", "kettle", "ladder", "muffin", "nickel",
+    "orange", "pencil", "pickle", "quaint", "ranger", "rescue", "shadow", "soccer", "tunnel", "window"
+],
+        2: [
+    "apple", "bread", "chair", "dance", "eagle", "grape", "happy", "jelly", "lemon", "mango",
+    "nurse", "ocean", "piano", "queen", "rider", "smile", "table", "uncle", "vivid", "plain",
+    "zebra", "alert", "beach", "candy", "dolly", "enjoy", "fairy", "giant", "house", "inbox",
+    "juice", "kitty", "lucky", "magic", "noble", "olive", "panda", "quiet", "plane", "sunny",
+    "tiger", "upset", "visit", "water", "store", "saint", "angel", "bunny", "cloud", "dream",
+    "eager", "flame", "gravy", "honey", "igloo", "jolly", "kneel", "leash", "melon", "nanny",
+    "oasis", "party", "quick", "robot", "silly", "train", "under", "vowel", "whale", "yummy",
+    "zippy", "adore", "brave", "clown", "daisy", "elbow", "fancy", "glass", "heart", "image",
+    "jumpy", "looks", "liver", "mouse", "novel", "onion", "piano", "quack", "rider", "sheep",
+    "tulip", "umbra", "vapor", "witty", "youth", "zebra", "arena", "blend", "cabin", "dizzy",
+    "flips", "flora", "grasp", "hippo", "scale", "jokes", "karma", "latch", "mirth", "naval",
+    "orbit", "pearl", "quilt", "ruler", "sugar", "twist", "ultra", "picks", "wider", "yawns",
+    "aunty", "arrow", "block", "crisp", "dough", "elder", "frown", "groom", "harsh", "ideal",
+    "jolly", "knock", "lunar", "medal", "nudge", "overt", "plush", "query", "rebel", "doubt",
+    "trace", "upend", "vigil", "whisk", "yodel", "azure", "bloom", "chart", "donut", "evoke",
+    "flute", "globe", "books", "ivory", "jumbo", "kayak", "lemon", "mango", "noisy", "offer",
+    "pouch", "quash", "risky", "shiny", "tweak", "unite", "venue", "waver", "bikes", "claim",
+    "abode", "birth", "coral", "dizzy", "event", "fuzzy", "grape", "hobby", "fetch", "jokes",
+    "kitty", "lapse", "mouse", "novel", "opera", "point", "quirk", "relax", "shark", "trace"
+],
+        3: ["bat", "cat", "dog", "fox", "hat", "jam", "kid", "man", "nap", "owl",
+    "pen", "rat", "sun", "top", "van", "zip", "ant", "bus", "cow", "dot",
+    "egg", "fan", "gum", "hop", "ink", "jar", "key", "log", "map", "net",
+    "oil", "pig", "quiz", "run", "sit", "toy", "urn", "vex", "win", "yak",
+    "zoo", "ape", "bee", "car", "den", "elf", "fin", "gap", "hug", "ice",
+    "job", "kit", "lip", "mud", "nut", "oak", "pan", "quit", "red", "sip",
+    "tap", "use", "vet", "web", "yes", "zip", "arm", "box", "cup", "dig",
+    "ear", "fig", "gas", "hot", "ill", "joy", "kin", "lid", "men", "net",
+    "owl", "pet", "rod", "sum", "ten", "urn", "vox", "wax", "yam", "zen",
+    "ball", "cake", "door", "fish", "goat", "hand", "iron", "joke", "kite", "lamp",
+    "moon", "nest", "open", "pink", "quiz", "rain", "ship", "tree", "urge", "vase",
+    "wolf", "xray", "yarn", "zero", "bell", "clap", "drum", "east", "fire", "gold",
+    "hill", "idea", "jump", "king", "leaf", "mask", "nice", "oval", "play", "quiet",
+    "rice", "star", "tune", "unit", "vote", "wind", "xmas", "yard", "zone", "bead",
+    "calm", "deer", "exit", "frog", "game", "hope", "icy", "jazz", "kind", "lamb",
+    "mine", "noon", "only", "plus", "queen", "rock", "snow", "true", "ugly", "view",
+    "wave", "xero", "year", "zest", "bark", "chip", "duck", "fast", "gift", "high",
+    "iron", "self", "keep", "luck", "milk", "name", "oval", "park", "quit", "rung",
+    "spin", "tent", "urge", "chip", "wool", "port", "yolk", "zoom", "bean", "coin",
+    "desk", "ever", "fizz", "grab", "half", "itch", "judo", "knee", "lazy", "mask",
+    "neat", "ouch", "peep", "quiz", "risk", "soda", "trip", "undo", "void", "whip"
+]
+      };
+      return [...wordLists[level]].sort(() => 0.5 - Math.random()).slice(0, num);
+    }
+
+    function updateCharts() {
+      const pieCtx = document.getElementById("reportChart").getContext("2d");
+      const barCtx = document.getElementById("barChart").getContext("2d");
+
+      if (pieChart) pieChart.destroy();
+      if (barChart) barChart.destroy();
+
+      pieChart = new Chart(pieCtx, {
+        type: "pie",
+        data: {
+          labels: ["Correct", "Wrong"],
+          datasets: [{
+            data: [correctCount, wrongCount],
+            backgroundColor: ["#4CAF50", "#FF0000"]
+          }]
+        },
+        options: {
+          responsive: false,
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+
+      barChart = new Chart(barCtx, {
+        type: "bar",
+        data: {
+          labels: ["Correct", "Wrong"],
+          datasets: [{
+            label: "Score",
+            data: [correctCount, wrongCount],
+            backgroundColor: ["#4CAF50", "#FF0000"]
+          }]
+        },
+        options: {
+          responsive: false,
+          scales: {
+            y: { beginAtZero: true, precision: 0 }
+          }
+        }
+      });
+    }
+
+    function updateReport() {
+      const resultBox = document.getElementById("resultBox");
+
+      if (attemptedWords < 10) {
+        resultBox.textContent = `⚠ Please pronounce all the words before viewing the final report. (${attemptedWords}/10 attempted)`;
+        resultBox.className = "report-box mild";
+        return;
+      }
+
+      const total = correctCount + wrongCount;
+      const accuracy = (correctCount / total) * 100;
+      let message = "";
+      let styleClass = "";
+
+      if (accuracy >= 80) {
+        message = "✅ No signs of dyslexia detected.";
+        styleClass = "good";
+      } else if (accuracy >= 50) {
+        message = "⚠ Mild signs of dyslexia. Further evaluation recommended.";
+        styleClass = "mild";
+      } else {
+        message = "❌ Possible signs of dyslexia. Please consult a specialist.";
+        styleClass = "alert";
+      }
+
+      resultBox.textContent = message;
+      resultBox.className = `report-box ${styleClass}`;
+       const decodingResults = {
+    accuracy,
+    correctCount,
+    wrongCount,
+    message,
+    timestamp: new Date().toISOString(),
+  };
+
+  const allResults = JSON.parse(localStorage.getItem("dyslexia_assessments")) || {};
+  allResults["decoding_test"] = decodingResults;
+  localStorage.setItem("dyslexia_assessments", JSON.stringify(allResults));
+    }
+</script>
+</body>
+</html>

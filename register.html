@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBw8PDw8QDxAPEA8PDw8PDw8PDw8PDw8QFRUWFhURFRUYHSggGBolGxUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OFxAQFy0dHR0tLS0rLS0tLS0tKystLS0tLS0rLS0tLS0tKy0tLSstLS0rLS0tLSsrLS0tLS0tLS0tLf/AABEIALcBEwMBEQACEQEDEQH/xAAbAAADAAMBAQAAAAAAAAAAAAAAAQIDBQYEB//EAD0QAAIBAgMGBAQDBgUFAQAAAAABAgMRBBIhBQYxQVFxImGBkRMyobFCUnIUIzOCwfAkY9Hh8VNzssLSFf/EABsBAQEAAwEBAQAAAAAAAAAAAAABAgMEBQYH/8QAMREBAAICAQMDAgQFBAMAAAAAAAECAxEEEiExBRNBIlEUYXGBIzKRobFC0eHwJDPB/9oADAMBAAIRAxEAPwD6Ns7DQo0Y04KyjH1cubfmMl5vM2lzYcVcdIrX4bDD4hTinqtNU1ZoxidtslXs007NNWafAu0mN9nCbUoRpVnBaJrNHtzR6mC83pufh83zMcYcvTHifDCom5qiSlEx02RZ5sVB5dOWqa4o2Y7a7S5uTim2r18w+gbq7ZWLw6cn+9p+Cqur5T7NfW/Q83Pj9u+vh9LweT7+KLfPy0u8Ty4i/wCdWfdf7fY28a24mPs5PUadNovHy8akdLg2pMGzuRdi4Ni4TZFCYQrAIIQAAmAmgIaAWUIlxKJcQkpaKxQ0VjKGgxljkVjMsNQsNVpYKhlDTaZ8sMmZMOrbHIEIIyfSqGNVlqfOy+8jvDMsYupNrpMsZ5l2kw4jevHr9qpRT1UJN9m1b7M9HhT5eB6vG+mfs9dCWaKfkdkuCk7iGRojYicSM2o3R208JiE5N5NYVV1p3+bvF2fa/UxzU66/mz4mb2cu/ifLqt652nTkuDnHXk00zj4v88vV9S/9MT+cPLGdztePEsiYVVwptgFwbFwhJgDYEthjsgpg2QNkwbIptLCTJFTaGEmUMrHaWEY5FYTKGVhMsU0VhLzVDKGizC0VglxCxKcoXbZ4fa3wkozdo8pdPJnlcnj7nqq+n4POiKxS/wC0vfT2kpK8ZJrqmmjgmJh7EXrPiXm2hvJRoReaalO3hpxd5N8u3dmVaTLVlzVrDnti7Pxm0K060aU55nrJK1OK5RzPTRHoYZrjj6peFyMeXkTPRXbuaW72JpxWanwX4ZRk/ZM3fiMcz5a44Gekd6vNOm02mrNcb6NG2J20zEx2lilEixLjcSvh1pPkpyT7Ns2TDVE73p0KxrqYOClq6FWFO/WN1l+jt6HJ0dOft8vS96cvBnfmsxH92wpM3uKHoTDLakyKq4DCi4NlcJsmypsmwhJgFwFcGxcqbIGyuDaWwiWVEMMZlDKxS0EQysETRUl5akTOHLbywtFYFYKeUiniKGZGmY27q313c9jdittuOlzmvhd+PkQ2O5e57xWKjGtdUILPVs7OS5Qvyu/omaMkdEbdfH/jX18R5fbYwhRhThTjGEIyjGMIpRikuSSOO1vmXs1rERqHqbKNFvDg4zg5peOKvf8AMujOnj5ZrOp8PP53Hi9JtHmHJOSfY9J4MW25nbdDxyfXU2+aueLavMNjhIJ7PTXFNZv1Kol9kjgmZ9+Nvd1X8DOv1/u2VLguyOl5kM8SMloBhRcIAABNhCZQrhNlcJsZho2VwbFwmybKm03Bsmwm0lRLCJYTaWVJYZFap7sMzKGqWJxKw0llSZII7evudp4Kt2uU42T9U9PY8uvM794fT39H7fTb+rn8Xs6VKTjUjZr2a6p8zqpet43DzMmK+K3TeG73RcYOquDeR+izHJzPh63pMx9f37OllXT48tTgezspYxdS7Rrto49KEm3ok7mVfLC/iXC7HxOen9j2viHx9e0zBbVoZotrivsbaeNNWX6bRb7p2PL/AAeKj+Vxa/mcUvqjjzR/FrL2uLffEyQ2VCOi7G9w7Z4kWFJkU7gFwC4NhsG0tlYzJBNlcqbLMDZXCEEIBNgK5QrhNkAioQRMgkscitcsc0VhZhmjJqlikisUBX2R1UfOP0Jot56anRlJfNTTlH04r1R0cfJ0Xj7S4PUMHuYp15jvDkMFtHI88elmuqPQz4uuung8Hle1fq/q2cduRkrxlf8Ap5HkWpas6l9VjyUyV6qzthqbY8zHTOdQ5PeTeb4idClLM5aVJR1UY8436vgdOGndwcvNEVmIezYELQ18j1Ph83HmZdLg8Ip0p3XzO3ouf1+hoyZZpeNfD0+Pw658F4n58fs0+GwbpSrU38tSVJp9VBuVvfKb7RF5rePHdwY8k4aZMN+1uz3orGJUiMok7kZ7FwbFxo2LhNlcJsmwhXKhXAGwFcIGBICYRLKgALFEsMSCJkVJY5Fa5RIQwlgkzJrmUSZUYwr6NLaC6nze36C028O14woVW3whL1dtEZ0jcw1ZZ1WXF7KrOUbPoe3Wdw+OtHRfTDtPBSesHKMusW4v6GrJj6nbgzTRz+Kw+LlpKdWS4Wc5Ne1zl9mfs9D8T27y92x9iyTTkjox4teXDnzzbtDssLRUEkje5dab3Y9RNOPNO/o+ZxciNW293028TjmvzDS7fxrhiJKKvCmoxmuedrM2n2kl6M6OL2r3+Xm+rTFssRHmIXhsVGorxfdc13OiYeZF/iWdSRhMN1bwdyM9hsLsZgbFwC4BcBBEhAAgC4CARUAAFBUIImQSUMrBDKxljkGEsUzKGqWJlYoCsmJ3ghBXlUil+pa9lzPnYrL9BtkrDltr7dli5KnC6pJ3bejm+WnQ6cVO7zuTm3De7GotJHqVjUPnLzu+25dNMjZEo/ZY34E0y2zU6SXIJtmKmxhsS6VSMuV7S7M1ZqdVZh18PN7WWJ+PEt3jN2YV4zqUJWnUlKc4TbcXKWrtLl2f0ObFyentaHpcr033Jm1J7z93G43AVsNUyzjKlNcG+DXfg15q6O+mSLR2l4GbBfHPTeNM2G2nrlqLK+vJmettGpjw2UZpq6a16GMwyrkNsmmfULk0uxcLEncjLYAAABXBsXAVwhFAAAIoAhMJKWysZlDDFMipLHJla7SwyMoapYmEhIVylTYN3ocE8d7ted2bPZuxlFq5tpiirny8mbukw1FRSSNrniOz0kZLRGRlgkXKm2GauQ26rdbaKdqUnaSXhv8AiXl5nn58M1nqjw+h4HMjJWKWn6o/u3+NwlOtBwqwjOD5SV7Pquj80aK2ms7h35MVMlem8bh8/wB4N2JUbyo+OkrvJLWUOzXLsd2Hlb7W7S8Hl+mTj+vH3j+8OapYyVF6XS5xlrF+vI6+r7vJ9uLNzg9o063B2l+W/Hs+Zf0a7Ravl67EZRIsRkCMoMLEncjImwEyoQCALhNi4UXAVyhNhjMpuVjsmES2VihhjMsU5GUNNrMcmVhtjYVJGS6dNGMt1Z29NOCRGxmiSWVZWRlKooLBsqT3IESViKmenDitUwm9d4bvZW9sqdoYhOpDgqi/iR7/AJvv3OTJxonvXs9bjeqWr9OXvH3+XTfFpYinnpTjOPWL4eTXFPyZxXrNZ1MPbx5aZI6qzuHE7xbGjdySsnxS4J9Ts42ff02eN6jwYr/Fp+/+7j8Vs6UHeN01zR2dPzDx4y67We3Z23HFqGI7Kp/9f6li3xLG2H/Vj/o6CMk1o078+RdNVb/AI2RJEUrg2TZSZK4Ni4Nk2E6iuAswTck5F0nUWYL1C4TYcgbJsqbS2EmUyKwswyMmi3lDCIYZIIyeiiSW3HPZ6ImLcuD1CVnuyJkZwojKZ7BFYbOwU1Eix3VDCym7Ri2/IwvkrSN2nTZjw3yTqkbl5dobPqU9ZxceV+K90Y0zUv8Ayztnl42XF/PXTw4XHVaEs1Obg/LmujXBruZWrFo1MJhyXxz1VnUuhwu8NPER+HXShN6Zl/Dk/wD1f0OLJx5pPVR7fH9Qpljoyxrf9P8Ahr8ThbSlF8n7o7seTqrEvD5XH9rJNJ/7DTY/Z6NmtuWLTSXm2fjZ4d5Jtuk33dN9V5eRjE9PafDPJSMsbr2t/l0caiaundNX0Nkw5q3+67mDdsXDKJK4CYCCEypKWwxK4N6JsoVwguFACYSSZUnSWGMscjJpnyiQEMKkjJmpRJLOkbhngjFuhkXEHiWRNhls1cJuVRuEiXsweBqVPli7LjJ6RXdmu9618t+LDkyfyw2OysBRqVKkHUjUlScU405J3TV7vnxzL+XzOPPyLxH0Q9fi+n49/wASdt7ToxirRSil0Vjy5m95795e/SlMddVjUPJtHBqrTnG/zRa7Pk/cyiLYZi7HJWualqT8vm9elJOSkrSi3GS6STsz3qzFoiY+Xxl6zjvNLeYa6upLVBXRbMnKph4Serimr88qbVvQ56ZOnLNfiXp5cE5eJTJHmv8AhdSKaOyHh2jbU4zCp3LMba62mssezMS6b+HL5X8j6eQpOu0rnr1R118/LcwqGUw1Y7ruYN4uDZZgbLME2TkDZNhAVUthNkwTIuE2TZUmSuDYCJkWGF/KJFYz5QwiWFKwVnpSMJhupbtpmRGbJEoyRiQ29ODwsqknGOtvmf4YfqlwXZ6mu2WtXTi4eXJ3iNR+a8VtLBYXS/7TV/LHSmn/AF/vQ0Wy2t47PQx8PHj72+qXiq1toY/T+BR5Qisqt24/Yw1DriZntEabnYm76wkZzTvKUbS1bco3T48tVfQxmYb4xTrculpTUkmuFtDX06dVZ3EMmVNNGN69UaZxbU7cPvXgMlVVUvDV8M/KpHn6r7G3gZO0458w8T1rj9Nq5q+Lef1c9Vo35HoaeLF5dRu9g7YenpxzP3kzy88/xJfV8CP/ABqfnDVVfBOcH+CTj6LgenjnqrEvluRX2stqfaWKrG5shzWavF0ea4oTC47/AA9uDr5oq/FaPuZR3hpvXps9sZXRhLdS24BGQuEK4BcBXKABAAVLDEBEtlYzOhcukmyZFY27oDFLAhsMoTcis1JiVrL00zFtiWzwmzak1mdoQ5zm8sbeXX0NV8taurFxcmXvEaj7oxG2MHh/DTTxVbguVJPyXP6mi2S1vyelj4mLH5+qXmdPH47+JL4VLlBLKrfp/wBTDUQ6vqt2hudmbuUaNnlzT/NLViZbqYPu3Hw1COZuMIrjKTUYr1Mdt8RFfDXVNtSk/h4Om60+DqzTjQh59ZdtDGViJludlYWVOlGM3mnq5StZNvV2XJEmWdaxEae1IitdtzBKtSlHg2tH0mvlZomZxZIyR+5lxRnw2xT+36uCdPqrNOzXRrij2omJjcPi5rNZmJ8w7bZmGy0KS/y4v1aueRlnd5n832XFr04aR+UOQ2pH/F4jymv/ABiz0+N/64fLepx/5V/2/wAMLRucMw8taBk0+JeXDvLJrqr+3/IhsyfVXbYU5CWvHOp0y5jFvO4CuAXCAKApXCAIQCuVE3DGZFypMlJ6FYz3hjYYJYZIkFSRk2mydmzrvw2UV80nol5ebNGfkUxR9Ts4XAy8mfo8R5l0ctmLDUqlSnFVa0IOUVNeHRXdl1tfqedHMtktrxD6GnpeLBTqn6p/78OangsfjZJ4ibjB8IQ4W+3vc3RGjvbtDoNmbv0aFrRTl+Z6v3G22uH7tw1GCu2orhror9F5+RG7tHhjniH+FdnNO77Q4+9uzIveXmWyJV5KVaUmlwi3/aXpYkyzisQ3eGwkKaSjFJLojHas9iKLFA4JprqYXr1RpazqduJ3hwfw6ue1o1L38prj7qz9zo4OWZp0T5q8H1fjxTLGSPFv8thS3pwqWWarUkkknOk5LTTjTzGq3HyR8PRxepceYiN6/VzmKqxq1a1SLvGdRuLs1eKsk9ex34ImtIiXz3OvGTPe1Z3H/DCzc4mGojOGi3l4qys0/O30ZJbad4mHrosS1xHd6DFuACTAbCi4NgAuDablY7JsJsAJhJjaWVhMaSysUtgSwqGyMk3Cu13Ranh7K2ZTlm5a6NP2t7Hic+lpzfrD7D0W9fw36TO2/rUbxaXG3Exx4emdy9DJbqiYa39ppUofvp06OTRqUlHtlXF+h0zLmr9PbTw//s1Kzy4OjOS/69WLjD+WL1fd+xNs+mfns9mE2XWbz1ajcnz5pdE+S8lZDqZRWIbShglH/cm1eyMbEVViAAAJA1W38F8Wm0vmesfKa4e+qNUW9rLF/ifLXycH4jBbH8x3hxF/7fI9p8Z33qQ2CZSVixVDOHPfy8OO0y/q/oyWbMPfbNhwkx3etGLYLgK5U2LkVOcumPVAzjR1JcmEmZJyLpJkXYTZZy6TqCkDZNhJJsIlsKlsipbDKE3CtxuvjfhV1Fu0ato+Smvkf3X8xxc3H1U6o817vX9H5Pt5uifFu37/AA+hU3mSfU4626o3D6aY1Ok1cDTm05xTa4XSdjJGeFKMeCSG1XYgYAAAFwFcokCakc0WvbuYZK9VZhlSdTtw+3ML8Oq2l4al5Lyl+Je+vqdXCy9dOmfMPm/VuN7ObrrHa3f/AHa07nkzJBGKRshy3nu1m0Z/vIx6K79f+DC3nTqwRqkz93qw5fhrny9aMWZg1tNwnZNyomTKwlJUDkNGyzBNi4CALhAFJsBNhUtkVDZGSLhktPpo1qn0YmNxqUrM1mJj4fSN3dofGpRlza8S6TWkl/U8Xp9vJbHP7PuOPmjPhrkj9/1bhM2Nh3IHcBgFwE2UTcBXAYQmFabeHA/EpvKvEvHH9S4r1Rqpb2s0W+J8tHNwfiOPNY817w4xy5nsvjplOYrHbHKainJ6JJt9jZHaHNNZtbUfLRUqjqTc3+J37Ll9DTE7nb0L1ilYr9m2omxyfL0xZi2QUipKQnwxGTUEFg2wT4IIVwAAAAEFIgTCpYVEiMoRcMmVFYS3u6WOdOq6d9Knij/3I8vVX9kefz8faMkeY/w930TkavOG3i3j9X0CE7pNcGrnPE7jb6CY12VcoYDuAmwEAAAAAAY6sMya9u5ryU6q6ZUt0ztwG28J8KtK2kZ3nHy/NH3+6O/hZvcx9/Mdnyfq3F9jPM18W7x/9a9nY8uY7PHj6HxI5W3a99Ha/fqS1eqGWHJ7dtsGHw2UkV02XydT2RM3OyqRNMuonIaSZTcrEAACuAXCkAAFwC4CuQJsqk2RUNhUNkZJuF0yRYYzC4VHFqUXaUWpRfRrVEtWLRMT8ssV5x3i1fMPpWxcaqtOMlwlHMl0/NH0Z4tImlpxz8PuqZIy465K/LY3Noq4A5AK4BcAuAXCC4BcKEwNFvRgc9NyivFHxx7r5o+q+tjDFf2s0T8WcvqHH/EcaYj+aveHEtntPi5QGJZShpADAQBcAAVwABAABcBXCggLgJsKlsKhsjKENhYRcjLTImVjMKTCOi3Qx7jKVJv/ADIL6Tj7a+55nOp02rlj9JfR+icjqi2Cf1h3MZXs1wephD1zuAXBs7gFwC4BcBXKHcgdwJrQzRa58V3NeWnVVnSdS+ebZwnwqsktIy8cOz4r0f8AQ9Hh5vcxx948vkfVeJ7GedeLd4a9nW8srgO4CuAXAVwC4CCi5AAIAuFK4NC4CuFJyC6S2RdIbCxCGyMoRcMlphitMrGYZaFd05wqR4wkpLz6r1V16mGWkXrNZ+W7jZpw5K3j4fStlYuNSCcXdNKUb8cr5ejPGwzMbpPmH21pi0ReviXtub2AALgO4AAAMAAALTIrnN6cDng3FawvUj5r8cf6+xhx7+zm18WcnqfG/E8bcfzV7uMue2+KIAAQUXALgK4BcBEUrhRmBomwaK4XRXIuizA0WYLpLkF0hsjLSWwy0jMRlpkTDDSkyoYR026GPazU3+B5o/pk9V7/AH8jyuZT28kZI+e0vqPR83uYZxT/AKe8O1TK7zuAZgHcAuBSAAC4BcCWwMWLjmjfnHX05o0Z67rv7NmK2p193z/a2FVKrKK+V+OPlF30900epxM3uY4n5fHeqcX8PyLVjxPeHhudLzhcKLgACAVwBsKVwpNg0TYUrhSuDRNk2uktkVLkF0lyC6S5BdIkyMohOYjLT//Z') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .register-container {
+      max-width: 500px;
+      width: 100%;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-control:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+
+    .error-message {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+      display: none;
+    }
+  </style>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCmydKOCvGC40CHlvlGxjc5OMFn83SWACo",
+      authDomain: "login-example-2cece.firebaseapp.com",
+      projectId: "login-example-2cece",
+      storageBucket: "login-example-2cece.appspot.com",
+      messagingSenderId: "791939189463",
+      appId: "1:791939189463:web:824292e832314527d5be92"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Email validator
+    function validateEmail(email) {
+      const pattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+      return pattern.test(email);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("register-form");
+      const spinner = document.getElementById("loadingSpinner");
+      const emailError = document.getElementById("email-error");
+      const passwordField = document.getElementById("password");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const fullname = document.getElementById("fullname").value.trim();
+        const role = document.getElementById("role").value;
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (!validateEmail(email)) {
+          emailError.textContent = "Invalid email format! Please enter a Gmail address.";
+          emailError.style.display = "block";
+          return;
+        } else {
+          emailError.style.display = "none";
+        }
+
+        spinner.style.display = "block";
+
+        try {
+          const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+          const user = userCredential.user;
+
+          await setDoc(doc(db, "users", user.uid), {
+            uid: user.uid,
+            fullname: fullname,
+            email: email,
+            role: role,
+            assessments: {}
+          });
+
+          alert("Account Created Successfully!");
+          window.location.href = "dsh.html";
+        } catch (err) {
+          console.error("Registration error:", err);
+          alert("Error: " + err.message);
+        } finally {
+          spinner.style.display = "none";
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="register-container">
+    <h3 class="text-center mb-4">Register</h3>
+    <div class="d-grid mb-3">
+      <button type="button" class="btn btn-secondary" onclick="window.location.href='index.html';">Back</button>
+    </div>
+    <form id="register-form">
+      <div class="mb-3">
+        <label for="fullname" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="fullname" placeholder="Enter your full name" required />
+      </div>
+      <div class="mb-3">
+        <label for="role" class="form-label">Select Role</label>
+        <select class="form-select" id="role" required>
+          <option value="" disabled selected>Choose your role</option>
+          <option value="teacher">Teacher</option>
+          <option value="parent">Parent</option>
+          <option value="child">Child</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter your email" required />
+        <div id="email-error" class="error-message"></div>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" placeholder="Create a password" required />
+      </div>
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary" id="submit">Register</button>
+      </div>
+      <div id="loadingSpinner" class="text-center mt-3" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    </form>
+    <div class="text-center mt-2">
+      <p>Already have an account? <a href="lgn.html" class="btn btn-outline-primary btn-sm">Login</a></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Counting Skills Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background-color: #f0f8ff; padding: 20px; }
+    .section-title {
+      background: #dee2e6;
+      padding: 10px 15px;
+      margin-top: 30px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 22px;
+    }
+    .card { margin-bottom: 20px; }
+    .submit-btn { margin-top: 30px; }
+    .back-btn {
+      margin-top: 20px;
+      background-color: #6c757d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .back-btn:hover { background-color: #5a6268; }
+    .chart-container { max-width: 400px; margin: 30px auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="text-center mb-4">Counting Skills Test</h2>
+    <form id="countingForm">
+      <!-- Easy Level -->
+      <div class="section-title">Level-1</div>
+      <div class="card p-3">
+        <p>1. How many cats? 🐱🐱🐱</p>
+        <label><input type="radio" name="q1" value="2"> 2</label>
+        <label><input type="radio" name="q1" value="3"> 3</label>
+        <label><input type="radio" name="q1" value="4"> 4</label>
+      </div>
+      <div class="card p-3">
+        <p>2. Count the apples: 🍎🍎</p>
+        <label><input type="radio" name="q2" value="1"> 1</label>
+        <label><input type="radio" name="q2" value="2"> 2</label>
+        <label><input type="radio" name="q2" value="3"> 3</label>
+      </div>
+      <div class="card p-3">
+        <p>3. How many 1s are there? 1 1 1 1</p>
+        <label><input type="radio" name="q3" value="4"> 4</label>
+        <label><input type="radio" name="q3" value="5"> 5</label>
+        <label><input type="radio" name="q3" value="3"> 3</label>
+      </div>
+      <div class="card p-3">
+        <p>4. Count the suns ☀☀☀</p>
+        <label><input type="radio" name="q4" value="2"> 2</label>
+        <label><input type="radio" name="q4" value="3"> 3</label>
+        <label><input type="radio" name="q4" value="4"> 4</label>
+      </div>
+      <div class="card p-3">
+        <p>5. How many triangles ▲ ▲ ▲?</p>
+        <label><input type="radio" name="q5" value="2"> 2</label>
+        <label><input type="radio" name="q5" value="3"> 3</label>
+        <label><input type="radio" name="q5" value="4"> 4</label>
+      </div>
+      <div class="card p-3">
+        <p>6. Count the circles ⚪⚪⚪⚪⚪</p>
+        <label><input type="radio" name="q6" value="5"> 5</label>
+        <label><input type="radio" name="q6" value="4"> 4</label>
+        <label><input type="radio" name="q6" value="6"> 6</label>
+      </div>
+      <div class="card p-3">
+        <p>7. How many numbers? 5 5 5</p>
+        <label><input type="radio" name="q7" value="3"> 3</label>
+        <label><input type="radio" name="q7" value="2"> 2</label>
+        <label><input type="radio" name="q7" value="4"> 4</label>
+      </div>
+
+      <!-- Medium Level -->
+      <div class="section-title">Level-2</div>
+      <div class="card p-3">
+        <p>8. Count the ducks 🦆🦆🦆🦆</p>
+        <label><input type="radio" name="q8" value="4"> 4</label>
+        <label><input type="radio" name="q8" value="3"> 3</label>
+        <label><input type="radio" name="q8" value="5"> 5</label>
+      </div>
+      <div class="card p-3">
+        <p>9. How many bananas? 🍌🍌🍌🍌🍌</p>
+        <label><input type="radio" name="q9" value="5"> 5</label>
+        <label><input type="radio" name="q9" value="6"> 6</label>
+        <label><input type="radio" name="q9" value="4"> 4</label>
+      </div>
+      <div class="card p-3">
+        <p>10. Count the squares: ◼ ◼ ◼ ◼</p>
+        <label><input type="radio" name="q10" value="4"> 4</label>
+        <label><input type="radio" name="q10" value="3"> 3</label>
+        <label><input type="radio" name="q10" value="5"> 5</label>
+      </div>
+      <div class="card p-3">
+        <p>11. How many frogs 🐸🐸🐸🐸🐸?</p>
+        <label><input type="radio" name="q11" value="5"> 5</label>
+        <label><input type="radio" name="q11" value="6"> 6</label>
+        <label><input type="radio" name="q11" value="4"> 4</label>
+      </div>
+      <div class="card p-3">
+        <p>12. Count: 7 7 7 7 7</p>
+        <label><input type="radio" name="q12" value="5"> 5</label>
+        <label><input type="radio" name="q12" value="4"> 4</label>
+        <label><input type="radio" name="q12" value="6"> 6</label>
+      </div>
+      <div class="card p-3">
+        <p>13. How many pencils ✏✏✏✏✏✏?</p>
+        <label><input type="radio" name="q13" value="6"> 6</label>
+        <label><input type="radio" name="q13" value="5"> 5</label>
+        <label><input type="radio" name="q13" value="7"> 7</label>
+      </div>
+      <div class="card p-3">
+        <p>14. Count the diamonds: ◆ ◆ ◆ ◆ ◆ ◆</p>
+        <label><input type="radio" name="q14" value="6"> 6</label>
+        <label><input type="radio" name="q14" value="5"> 5</label>
+        <label><input type="radio" name="q14" value="7"> 7</label>
+      </div>
+
+      <!-- Hard Level -->
+      <div class="section-title">Level-3</div>
+      <div class="card p-3">
+        <p>15. Count the butterflies 🦋🦋🦋🦋🦋🦋🦋</p>
+        <label><input type="radio" name="q15" value="7"> 7</label>
+        <label><input type="radio" name="q15" value="8"> 8</label>
+        <label><input type="radio" name="q15" value="6"> 6</label>
+      </div>
+      <div class="card p-3">
+        <p>16. How many 9s are here? 9 9 9 9 9 9</p>
+        <label><input type="radio" name="q16" value="6"> 6</label>
+        <label><input type="radio" name="q16" value="5"> 5</label>
+        <label><input type="radio" name="q16" value="7"> 7</label>
+      </div>
+      <div class="card p-3">
+        <p>17. Count the clouds ☁☁☁☁☁</p>
+        <label><input type="radio" name="q17" value="5"> 5</label>
+        <label><input type="radio" name="q17" value="4"> 4</label>
+        <label><input type="radio" name="q17" value="6"> 6</label>
+      </div>
+      <div class="card p-3">
+        <p>18. Count: 8 8 8 8 8 8 8 8</p>
+        <label><input type="radio" name="q18" value="8"> 8</label>
+        <label><input type="radio" name="q18" value="7"> 7</label>
+        <label><input type="radio" name="q18" value="9"> 9</label>
+      </div>
+      <div class="card p-3">
+        <p>19. How many moons 🌙🌙🌙🌙🌙🌙?</p>
+        <label><input type="radio" name="q19" value="6"> 6</label>
+        <label><input type="radio" name="q19" value="5"> 5</label>
+        <label><input type="radio" name="q19" value="7"> 7</label>
+      </div>
+      <div class="card p-3">
+        <p>20. Count the hearts ❤❤❤❤❤❤❤</p>
+        <label><input type="radio" name="q20" value="7"> 7</label>
+        <label><input type="radio" name="q20" value="6"> 6</label>
+        <label><input type="radio" name="q20" value="8"> 8</label>
+      </div>
+      <div class="card p-3">
+        <p>21. How many stars ⭐⭐ ⭐ ⭐ ⭐ ⭐ ⭐</p>
+        <label><input type="radio" name="q21" value="7"> 7</label>
+        <label><input type="radio" name="q21" value="6"> 6</label>
+        <label><input type="radio" name="q21" value="5"> 5</label>
+      </div>
+
+      <button type="button" class="btn btn-primary submit-btn" onclick="submitAnswers()">Submit</button>
+    </form>
+
+    <!-- Back Buttob -->
+     <button class="back-btn" onclick="goback()">Back</button>
+
+    <div class="chart-container">
+      <canvas id="resultChart" style="display: none;"></canvas>
+    </div>
+  </div>
+
+  <script>
+    function submitAnswers() {
+      const total = 21;
+      let correct = 0;
+      const answers = {
+        q1: "3", q2: "2", q3: "4", q4: "3", q5: "3", q6: "5", q7: "3",
+        q8: "4", q9: "5", q10: "4", q11: "5", q12: "5", q13: "6", q14: "6",
+        q15: "7", q16: "6", q17: "5", q18: "8", q19: "6", q20: "7", q21: "7"
+      };
+
+      for (let i = 1; i <= total; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!selected) {
+          alert("Please answer all the questions before submitting!");
+          return;
+        }
+        if (selected.value === answers[`q${i}`]) correct++;
+      }
+
+      const wrong = total - correct;
+      const chart = document.getElementById("resultChart");
+      chart.style.display = "block";
+      new Chart(chart, {
+        type: 'pie',
+        data: {
+          labels: ['Correct', 'Incorrect'],
+          datasets: [{
+            data: [correct, wrong],
+            backgroundColor: ['#198754', '#dc3545']
+          }]
+        }
+      });
+    }
+
+    function goback() {
+        window.location.href = "Dyscalculia.html";
+    }
+  </script>
+</body>
+</html>

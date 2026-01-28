@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Overview | SLD Assessment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9f9fc;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #003366;
+      color: white;
+      padding: 20px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 40px;
+    }
+
+    nav ul {
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-bottom: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 10px 15px;
+      display: block;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #0056b3;
+    }
+
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      color: #003366;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-card img {
+      width: 64px;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h4 {
+      color: #00529B;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #007bff;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 40px;
+    }
+
+    .illustration {
+      max-width: 100%;
+      margin: 0 auto;
+      display: block;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .highlight {
+      background-color: #e6f2ff;
+      padding: 15px;
+      border-left: 5px solid #007bff;
+      margin: 30px 0;
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 10px;
+      }
+
+      nav ul li {
+        margin: 0;
+      }
+
+      .main-content {
+        padding-top: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">Specific Learning Disorders</div>
+    <nav>
+      <ul>
+        <li><a href="overview.html" class="active">Overview</a></li>
+        <li><a href="tests.html">Tests</a></li>
+
+        <li><a href="resources.html">Resources</a></li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="d-grid mb-3">
+      <button type="button" class="btn btn-secondary" onclick="window.location.href='dsh.html';">Back</button>
+    </div>
+    <section class="hero">
+      <h1>SLD Assessment Platform</h1>
+      <p>Empowering early detection of Dyslexia, Dysgraphia, and Dyscalculia through interactive, speech-powered assessments.</p>
+    </section>
+
+    <div class="container">
+      <div class="section">
+        <h2 class="section-title">🌟 What is this Platform?</h2>
+        <p style="text-align:center; max-width: 800px; margin: 0 auto;">
+          A web-based tool to identify and understand Specific Learning Disorders in students through engaging and evidence-based assessments. It's built for students, teachers, and parents to get accurate, visual insights into learning patterns.
+        </p>
+        <img src="https://img.freepik.com/free-vector/online-test-concept-illustration_114360-8001.jpg" alt="Overview Illustration" class="illustration">
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">🚀 Key Features</h2>
+        <div class="features">
+          <div class="feature-card">
+            <img src="https://img.icons8.com/color/96/student-male--v1.png" alt="User Roles">
+            <h4>Role-Based Access</h4>
+            <p>Tailored dashboards for Students, Teachers, and Parents with personalized experiences.</p>
+          </div>
+          <div class="feature-card">
+            <img src="https://img.icons8.com/color/96/speech-bubble--v1.png" alt="Speech Test">
+            <h4>Speech & Listening Tests</h4>
+            <p>Interactive speaking and listening modules powered by speech recognition.</p>
+          </div>
+          <div class="feature-card">
+            <img src="https://img.icons8.com/color/96/combo-chart--v1.png" alt="Reports">
+            <h4>Auto-Generated Reports</h4>
+            <p>Clear, insightful charts and feedback generated immediately after assessment.</p>
+          </div>
+          <div class="feature-card">
+            <img src="https://img.icons8.com/color/96/cloud-database--v1.png" alt="Firebase">
+            <h4>Firebase Integration</h4>
+            <p>Secure login, real-time database, and performance tracking for every user.</p>
+          </div>
+          <div class="feature-card">
+            <img src="https://img.icons8.com/color/96/open-book--v2.png" alt="Levels">
+            <h4>Grade-Specific Questions</h4>
+            <p>Customized assessments by grade level for targeted and accurate detection.</p>
+          </div>
+          <div class="feature-card">
+            <img src="https://img.icons8.com/color/96/inspection--v1.png" alt="Assessment">
+            <h4>Multi-Domain Screening</h4>
+            <p>Assess reading, writing, number skills, and memory across different domains.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">📂 Disorders We Cover</h2>
+        <div class="highlight">
+          🧠 <strong>Dyslexia:</strong> Issues in reading, decoding, listening, and speaking<br>
+          ✍️ <strong>Dysgraphia:</strong> Coming soon – writing pattern analysis<br>
+          🔢 <strong>Dyscalculia:</strong> Difficulties in number sense, math operations, and sequencing
+        </div>
+      </div>
+
+      <div class="section" style="text-align:center;">
+        <a href="dash.html" class="btn">Start Your Assessment</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

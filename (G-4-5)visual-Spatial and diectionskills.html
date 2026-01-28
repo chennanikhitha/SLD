@@ -1,0 +1,355 @@
+<head>
+    <title>Dyscalculia Assessment - Grades 4 and 5</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      /* General Styling */
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        max-width: 900px;
+        margin: auto;
+        background-color: #f9f9f9;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      h1 {
+        text-align: center;
+        color: #007bff;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        margin-top: 40px;
+        color: #555;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 5px;
+      }
+  
+      /* Question Styling */
+      .question {
+        margin-bottom: 20px;
+        padding: 15px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+  
+      .question:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+  
+      .question strong {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 16px;
+        color: #333;
+      }
+  
+      .options label {
+        display: block;
+        margin-left: 20px;
+        font-size: 14px;
+        color: #555;
+      }
+  
+      .options input[type="radio"] {
+        margin-right: 10px;
+      }
+  
+      .back-button {
+        display: inline-block;
+        padding: 10px 20px;
+        margin-bottom: 20px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 16px;
+        text-align: center;
+        transition: background-color 0.3s ease;
+      }
+  
+      .back-button:hover {
+        background-color: #0056b3;
+      }
+  
+      /* Button Styling */
+      button {
+        padding: 10px 15px;
+        margin: 10px 5px 0 0;
+        cursor: pointer;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: background 0.3s ease;
+      }
+  
+      button:hover {
+        background: #0056b3;
+      }
+  
+      button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+  
+      /* Results Section Styling */
+      #result {
+        margin-top: 40px;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+  
+      #result canvas {
+        display: block;
+        margin: 20px auto;
+        max-width: 400px;
+      }
+  
+      /* Explanation Styling */
+      .explanation {
+        color: green;
+        font-style: italic;
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #e6ffe6;
+        border-radius: 5px;
+      }
+  
+      /* Print and Download Buttons */
+      .btn-secondary {
+        background: #6c757d;
+        color: white;
+      }
+  
+      .btn-secondary:hover {
+        background: #5a6268;
+      }
+  
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+  
+        button {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+  
+        #result canvas {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head> 
+  <body>
+    <h1>Visual Spatial - Directional Skills Assessment - Grades 4 and 5</h1>
+    <a href="dyscalculia_ass.html" class="back-button">⬅ Back to Assessment</a>
+    <form id="quizForm">
+      <div id="quizContent"></div>
+      <button type="submit">Submit</button>
+    </form>
+  
+    <div id="result">
+      <canvas id="resultChart" width="400" height="400"></canvas>
+      <button onclick="window.print()">🖨 Print Results</button>
+      <button onclick="downloadResults()">📄 Download Results</button>
+    </div>
+  
+    <script>
+      const levels = ['Easy', 'Medium', 'Hard'];
+      const questionsPerLevel = 8;
+      const questions = {
+        
+       Easy: [
+  { q: "Which number is greater: 45 or 54?", options: ["45", "54", "Both same", "None"], answer: 1, explanation: "54 is greater than 45." },
+  { q: "Which is the correct order: 12, 15, 18, 21?", options: ["Ascending", "Descending", "Random", "Same"], answer: 0, explanation: "These numbers increase → ascending order." },
+  { q: "Which number is at the rightmost in 23?", options: ["2", "3", "5", "0"], answer: 1, explanation: "3 is in the ones place (rightmost)." },
+  { q: "Which is the smallest: 67, 76, 65, 56?", options: ["67", "76", "65", "56"], answer: 3, explanation: "56 is the smallest number." },
+  { q: "If 1 is at the left, where is 10?", options: ["Right", "Left", "Top", "Bottom"], answer: 0, explanation: "Numbers increase from left to right." },
+  { q: "Which comes first on a number line: 30 or 20?", options: ["30", "20", "Same", "Can't say"], answer: 1, explanation: "20 is smaller, so it comes first." },
+  { q: "What is the place value of 4 in 42?", options: ["40", "4", "2", "0"], answer: 0, explanation: "4 is in the tens place → 4 × 10 = 40." },
+  { q: "Arrange in ascending order: 34, 23, 45", options: ["23, 34, 45", "34, 23, 45", "45, 34, 23", "23, 45, 34"], answer: 0, explanation: "Smallest to greatest → 23, 34, 45." },
+  { q: "Which number is smaller: 19 or 29?", options: ["19", "29", "Both same", "Can't say"], answer: 0, explanation: "19 is smaller than 29." },
+  { q: "What is the place value of 5 in 53?", options: ["5", "50", "3", "0"], answer: 1, explanation: "5 is in the tens place → 5 × 10 = 50." },
+  { q: "Which number comes just after 48?", options: ["49", "47", "50", "48"], answer: 0, explanation: "49 comes after 48 on the number line." },
+  { q: "Which digit is in the tens place in 86?", options: ["6", "8", "0", "1"], answer: 1, explanation: "8 is in the tens place." },
+  { q: "Which number is between 22 and 24?", options: ["21", "23", "25", "20"], answer: 1, explanation: "23 comes between 22 and 24." },
+  { q: "What is the place value of 2 in 26?", options: ["2", "20", "6", "0"], answer: 1, explanation: "2 is in the tens place → 2 × 10 = 20." },
+  { q: "Which number is greater: 15 or 12?", options: ["15", "12", "Both same", "Can't say"], answer: 0, explanation: "15 is greater than 12." },
+  { q: "Which comes first on a number line: 5 or 10?", options: ["5", "10", "Same", "Can't say"], answer: 0, explanation: "5 is smaller, so it comes first." },
+  { q: "What is the place value of 3 in 34?", options: ["3", "30", "4", "0"], answer: 1, explanation: "3 is in the tens place → 3 × 10 = 30." },
+  { q: "Arrange in descending order: 12, 21, 15", options: ["21, 15, 12", "12, 21, 15", "15, 12, 21", "21, 12, 15"], answer: 0, explanation: "Largest to smallest → 21, 15, 12." },
+  { q: "Which number is smaller: 8 or 10?", options: ["8", "10", "Both same", "Can't say"], answer: 0, explanation: "8 is smaller than 10." },
+],
+
+  Medium:[
+  { q: "Which number is in the tens place in 372?", options: ["2", "7", "3", "None"], answer: 1, explanation: "7 is in the tens place." },
+  { q: "Which direction comes after left?", options: ["Right", "Left", "Up", "Down"], answer: 0, explanation: "Left and then right." },
+  { q: "Which is greater: 305 or 350?", options: ["305", "350", "Same", "Can't say"], answer: 1, explanation: "350 is greater than 305." },
+  { q: "Choose descending order: 89, 76, 45", options: ["45, 76, 89", "89, 76, 45", "76, 89, 45", "76, 45, 89"], answer: 1, explanation: "Largest to smallest: 89, 76, 45." },
+  { q: "What comes after 68 on a number line?", options: ["67", "69", "66", "70"], answer: 1, explanation: "68 + 1 = 69." },
+  { q: "Place value of 5 in 154?", options: ["50", "5", "500", "None"], answer: 0, explanation: "5 is in the tens place → 5 × 10 = 50." },
+  { q: "Arrange: 178, 187, 171", options: ["171, 178, 187", "187, 171, 178", "178, 187, 171", "171, 187, 178"], answer: 0, explanation: "Ascending order → 171, 178, 187." },
+  { q: "Which number is on the left of 90 on the number line?", options: ["89", "91", "80", "100"], answer: 0, explanation: "Left of 90 is 89." },
+  { q: "Which is smaller: 45 or 54?", options: ["45", "54", "Both same", "None"], answer: 0, explanation: "45 is smaller than 54." },
+  { q: "What is the place value of 6 in 67?", options: ["60", "6", "7", "None"], answer: 0, explanation: "6 is in the tens place → 6 × 10 = 60." },
+  { q: "Which number comes before 100?", options: ["99", "101", "98", "97"], answer: 0, explanation: "99 comes before 100." },
+  { q: "Which digit is in the hundreds place in 456?", options: ["4", "5", "6", "None"], answer: 0, explanation: "4 is in the hundreds place." },
+      ],
+
+  Hard:[
+  { q: "Which digit is in the ones place in 739?", options: ["7", "3", "9", "None"], answer: 2, explanation: "9 is in the ones place (rightmost digit)." },
+  { q: "What comes before 301 on a number line?", options: ["299", "302", "300", "303"], answer: 2, explanation: "300 comes right before 301." },
+  { q: "Which direction is opposite to up?", options: ["Left", "Right", "Down", "None"], answer: 2, explanation: "Down is opposite of up." },
+  { q: "Arrange in ascending order: 412, 421, 411", options: ["411, 412, 421", "421, 412, 411", "412, 411, 421", "411, 421, 412"], answer: 0, explanation: "From smallest to largest: 411, 412, 421." },
+  { q: "Which is the largest number: 783, 837, 738?", options: ["783", "837", "738", "Same"], answer: 1, explanation: "837 is the largest among the given numbers." },
+  { q: "Which number is between 112 and 114?", options: ["113", "111", "115", "110"], answer: 0, explanation: "113 lies between 112 and 114." },
+  { q: "What is the value of 8 in 871?", options: ["8", "80", "800", "87"], answer: 2, explanation: "8 is in the hundreds place → 8 × 100 = 800." },
+  { q: "Find the odd one out: 120, 130, 150, 160", options: ["120", "130", "150", "None"], answer: 2, explanation: "All increase by 10 except 150 → jump of 20." },
+  { q: "Which number is on the right of 78?", options: ["79", "77", "76", "80"], answer: 0, explanation: "Numbers increase to the right, so next is 79." },
+  { q: "Which comes last in descending order: 243, 234, 342?", options: ["243", "234", "342", "None"], answer: 1, explanation: "Descending → largest to smallest; 234 is smallest." },
+  { q: "What comes next: 800, 700, 600, ___?", options: ["400", "300", "500", "200"], answer: 2, explanation: "Pattern decreases by 100 → next is 500." },
+  { q: "Place value of 9 in 294?", options: ["9", "90", "900", "None"], answer: 1, explanation: "9 is in the tens place → 9 × 10 = 90." }
+
+
+
+
+],
+
+  Hard: [
+  { q: "Which number has the highest place value of 6 in 6,342?", options: ["Thousands", "Hundreds", "Tens", "Ones"], answer: 0, explanation: "6 is in the thousands place → 6,000." },
+  { q: "Mirror image of 12 is?", options: ["21", "12", "None", "Cannot mirror"], answer: 0, explanation: "In mirror, 12 becomes 21." },
+  { q: "What is the correct sequence: 324, 342, 423, 243?", options: ["243, 324, 342, 423", "324, 243, 342, 423", "243, 342, 324, 423", "342, 423, 324, 243"], answer: 0, explanation: "Arranged in ascending order." },
+  { q: "Which number comes between 476 and 478?", options: ["475", "477", "479", "480"], answer: 1, explanation: "Number between 476 and 478 is 477." },
+  { q: "Which is smallest: 543, 453, 354, 345?", options: ["543", "453", "354", "345"], answer: 3, explanation: "345 is the smallest." },
+  { q: "Find the odd one out: 210, 310, 410, 510", options: ["210", "310", "410", "None"], answer: 3, explanation: "All except 510 follow 100 steps starting from 210." },
+  { q: "Which digit is at the hundreds place in 7,649?", options: ["6", "7", "4", "9"], answer: 0, explanation: "Hundreds place is the third digit → 6." },
+  { q: "Direction of numbers on a number line is?", options: ["Left to right", "Right to left", "Top to bottom", "Random"], answer: 0, explanation: "Numbers on a number line increase from left to right." },
+  { q: "Which number is greater: 1,234 or 1,432?", options: ["1,234", "1,432", "Both same", "None"], answer: 1, explanation: "1,432 is greater than 1,234." },
+  { q: "What is the place value of 3 in 3,129?", options: ["3,000", "300", "30", "3"], answer: 0, explanation: "3 is in the thousands place → 3 × 1000 = 3,000." },
+  { q: "Which number comes just before 689?", options: ["688", "690", "687", "686"], answer: 0, explanation: "688 comes right before 689." },
+  { q: "Which is the correct descending order: 502, 295, 321, 489?", options: ["502, 489, 321, 295", "295, 321, 489, 502", "502, 321, 489, 295", "321, 502, 295, 489"], answer: 0, explanation: "Descending order: highest to lowest → 502, 489, 321, 295." },
+  { q: "What comes next: 105, 110, 115, ___?", options: ["125", "120", "130", "100"], answer: 1, explanation: "The pattern increases by 5 → next is 115 + 5 = 120." },
+  { q: "Which digit is in the tens place of 982?", options: ["9", "8", "2", "0"], answer: 1, explanation: "The tens place is the second digit from right → 8." },
+  { q: "Which number has 5 in the hundreds place?", options: ["512", "152", "251", "125"], answer: 0, explanation: "In 512, 5 is in the hundreds place." },
+  { q: "Which is the correct mirror image of 31?", options: ["13", "31", "None", "Can't say"], answer: 0, explanation: "Mirror image of 31 becomes 13." }
+  ]
+};
+function renderQuiz() {
+    const container = document.getElementById("quizContent");
+    levels.forEach(level => {
+      const levelHeader = document.createElement("h2");
+      levelHeader.textContent = `${level} Level`;
+      container.appendChild(levelHeader);
+
+      const selectedQuestions = questions[level] // Corrected reference to questions
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+      selectedQuestions.forEach((q, idx) => {
+        const qDiv = document.createElement("div");
+        qDiv.classList.add("question");
+        qDiv.innerHTML = `<strong>${q.q}</strong>`; // Fixed syntax
+
+        q.options.forEach((opt, i) => {
+          const optionDiv = document.createElement("div");
+          optionDiv.classList.add("options");
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `${level}-${idx}`;
+          input.value = i;
+          input.required = true;
+          label.appendChild(input);
+          label.append(` ${opt}`);
+          optionDiv.appendChild(label);
+          qDiv.appendChild(optionDiv);
+        });
+        container.appendChild(qDiv);
+      });
+    });
+  }
+
+  renderQuiz();
+
+  document.getElementById("quizForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let total = 0;
+    let correct = 0;
+
+    levels.forEach(level => {
+      const selectedQuestions = questions[level] // Corrected reference to questions
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+      selectedQuestions.forEach((q, idx) => {
+        total++;
+        const selected = document.querySelector(`input[name="${level}-${idx}"]:checked`);
+        if (selected && parseInt(selected.value) === q.answer) {
+          correct++;
+        }
+      });
+    });
+    const overallPercentage = ((correct / total) * 100).toFixed(2);
+    let sign = "";
+    if (overallPercentage < 41) {
+      sign = "Strong signs of dyscalculia. Consultation recommended.";
+    } else if (overallPercentage < 71) {
+      sign = "Mild signs of dyscalculia. Practice recommended.";
+    } else {
+      sign = "No significant signs of dyscalculia.";
+    }
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = `
+      <h2>Results</h2>
+      <p>Total Questions: ${total}</p>
+      <p>Correct Answers: ${correct}</p>
+      <p>Overall Score: ${overallPercentage}%</p>
+      <p><strong>Assessment:</strong> ${sign}</p>
+    `;
+  });
+
+  function downloadResults() {
+    const results = [];
+    levels.forEach(level => {
+      results.push(`${level} Level:\n`);
+      const selectedQuestions = questions[level] // Corrected reference to questions
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+        selectedQuestions.forEach((q, idx) => {
+        const selected = document.querySelector(`input[name="${level}-${idx}"]:checked`);
+        if (selected) {
+          const selectedValue = parseInt(selected.value);
+          if (selectedValue === q.answer) {
+            results.push(`Q: ${q.q}\nYour Answer: ${q.options[selectedValue]}\nCorrect!\nExplanation: ${q.explanation}\n`);
+          } else {
+            results.push(`Q: ${q.q}\nYour Answer: ${q.options[selectedValue]}\nIncorrect.\nCorrect Answer: ${q.options[q.answer]}\nExplanation: ${q.explanation}\n`);
+          }
+        } else {
+          results.push(`Q: ${q.q}\nNo answer selected.\nCorrect Answer: ${q.options[q.answer]}\nExplanation: ${q.explanation}\n`);
+        }
+      });
+      results.push(`\n`);
+    });
+
+    const blob = new Blob([results.join('\n')], { type: 'text/plain' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'quiz_results.txt';
+    link.click();
+  }
+</script>
+  </body>
+</html>
+

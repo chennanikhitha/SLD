@@ -1,0 +1,490 @@
+<head>
+    <title>Dyscalculia Assessment - Grades 6 to 8</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      /* General Styling */
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        max-width: 900px;
+        margin: auto;
+        background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+      }
+
+      h1 {
+        text-align: center;
+        color: #007bff;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        margin-top: 40px;
+        color: #555;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 5px;
+      }
+  
+      /* Question Styling */
+      .question {
+        margin-bottom: 20px;
+        padding: 15px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+  
+      .question:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+  
+      .question strong {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 16px;
+        color: #333;
+      }
+  
+      .options label {
+        display: block;
+        margin-left: 20px;
+        font-size: 14px;
+        color: #555;
+      }
+  
+      .options input[type="radio"] {
+        margin-right: 10px;
+      }
+      .back-button {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-bottom: 20px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 16px;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-button:hover {
+      background-color: #0056b3;
+    }
+  
+      /* Button Styling */
+      button {
+        padding: 10px 15px;
+        margin: 10px 5px 0 0;
+        cursor: pointer;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: background 0.3s ease;
+      }
+  
+      button:hover {
+        background: #0056b3;
+      }
+  
+      button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+  
+      /* Results Section Styling */
+      #result {
+        margin-top: 40px;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+  
+      #result canvas {
+        display: block;
+        margin: 20px auto;
+        max-width: 400px;
+      }
+  
+      /* Explanation Styling */
+      .explanation {
+        color: green;
+        font-style: italic;
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #e6ffe6;
+        border-radius: 5px;
+      }
+  
+      /* Print and Download Buttons */
+      .btn-secondary {
+        background: #6c757d;
+        color: white;
+      }
+  
+      .btn-secondary:hover {
+        background: #5a6268;
+      }
+  
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+  
+        button {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+  
+        #result canvas {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head> 
+  <body>
+    <h1>Visual Spatial - Directional Skills Assessment - Grades 1 - 3</h1>
+    <a href="dyscalculia_ass.html" class="back-button">⬅ Back to Assessment</a>
+    <form id="quizForm">
+      <div id="quizContent"></div>
+      <button type="submit">Submit</button>
+    </form>
+  
+    <div id="result">
+      <canvas id="resultChart" width="400" height="400"></canvas>
+      <button onclick="window.print()">🖨 Print Results</button>
+      <button onclick="downloadResults()">📄 Download Results</button>
+    </div>
+  
+    <script>
+      const levels = ['Easy', 'Medium', 'Hard'];
+      const questionsPerLevel = 8;
+      const visualSpatialSkills = {
+  Easy: [
+    {
+      q: "Which number is bigger: 21 or 12?",
+      options: ["21", "12", "They are equal", "None"],
+      answer: 0,
+      explanation: "21 is greater than 12."
+    },
+    {
+      q: "Which number is smallest?",
+      options: ["5", "9", "7", "3"],
+      answer: 3,
+      explanation: "3 is the smallest number."
+    },
+    {
+      q: "Which way is left?",
+      options: ["→", "←", "↑", "↓"],
+      answer: 1,
+      explanation: "← is the left direction."
+    },
+    {
+      q: "Arrange: 2, 1, 3 in order.",
+      options: ["1, 2, 3", "3, 2, 1", "2, 3, 1", "1, 3, 2"],
+      answer: 0,
+      explanation: "Ascending order: 1, 2, 3."
+    },
+    {
+      q: "Which number comes between 4 and 6?",
+      options: ["3", "5", "7", "2"],
+      answer: 1,
+      explanation: "5 is between 4 and 6."
+    },
+    {
+      q: "Which is the correct left-right order?",
+      options: ["Right, Left", "Up, Down", "Left, Right", "Down, Up"],
+      answer: 2,
+      explanation: "Correct order is Left, Right."
+    },
+    {
+      q: "What comes before 10?",
+      options: ["11", "12", "9", "8"],
+      answer: 2,
+      explanation: "9 comes before 10."
+    },
+    {
+      q: "Where is the number 5 on the number line?",
+      options: ["Before 4", "After 6", "Between 4 and 6", "Not on line"],
+      answer: 2,
+      explanation: "5 comes between 4 and 6 on a number line."
+    },
+    {
+      q: "Which number comes between 10 and 16?",
+      options: ["30", "15", "17", "24"],
+      answer: 1,
+      explanation: "15 is between 10 and 16."
+    },
+    {
+      q: "What comes before 16?",
+      options: ["11", "17", "19", "18"],
+      answer: 0,
+      explanation: "11 comes before 16."
+    },
+    {
+      q: "Where is the number 7 on the number line?",
+      options: ["Before 4", "After 8", "Between 2 and 8", "Not on line"],
+      answer: 2,
+      explanation: "7 comes between 2 and 8 on a number line."
+    },
+    {
+      q: "Which number is biggest?",
+      options: ["5", "9", "7", "3"],
+      answer: 1,
+      explanation: "9 is the smallest number."
+    },
+  ],
+  Medium: [
+    {
+      q: "Which is greater: 45 or 54?",
+      options: ["45", "54", "Same", "Can't say"],
+      answer: 1,
+      explanation: "54 is greater than 45."
+    },
+    {
+      q: "Arrange: 7, 2, 5 in order.",
+      options: ["2, 5, 7", "7, 5, 2", "5, 7, 2", "2, 7, 5"],
+      answer: 0,
+      explanation: "Ascending order: 2, 5, 7."
+    },
+    {
+      q: "Which number is at the center of this line: 1—2—3—4—5?",
+      options: ["2", "3", "4", "5"],
+      answer: 1,
+      explanation: "3 is in the center of the line."
+    },
+    {
+      q: "Which number is made by reversing 31?",
+      options: ["13", "30", "32", "23"],
+      answer: 0,
+      explanation: "Reversing 31 gives 13."
+    },
+    {
+      q: "What comes after 99?",
+      options: ["98", "100", "97", "101"],
+      answer: 1,
+      explanation: "Next number after 99 is 100."
+    },
+    {
+      q: "Which number is not in order: 11, 13, 14, 12?",
+      options: ["11", "13", "14", "12"],
+      answer: 3,
+      explanation: "12 breaks the ascending order."
+    },
+    {
+      q: "Where is left on the body?",
+      options: ["Same as writing hand", "Opposite of writing hand", "Right", "Above head"],
+      answer: 1,
+      explanation: "For most right-handed people, left is opposite of writing hand."
+    },
+    {
+      q: "Which is a reversed number of 42?",
+      options: ["24", "43", "32", "14"],
+      answer: 0,
+      explanation: "42 reversed is 24."
+    },
+    {
+      q: "Which is a reversed number of 89?",
+      options: ["98", "80", "90", "68"],
+      answer: 0,
+      explanation: "89 reversed is 98."
+    },
+    {
+      q: "What comes after 108?",
+      options: ["109", "100", "97", "101"],
+      answer: 0,
+      explanation: "Next number after 108 is 109."
+    },
+    {
+      q: "Which number is at the center of this line: 5-6-7-8-9?",
+      options: ["8", "7", "9", "6"],
+      answer: 1,
+      explanation: "7 is in the center of the line."
+    },
+  ],
+  Hard: [
+    {
+      q: "Which of the following is in descending order?",
+      options: ["10, 9, 8", "5, 7, 9", "1, 2, 3", "3, 6, 2"],
+      answer: 0,
+      explanation: "Descending means largest to smallest: 10, 9, 8."
+    },
+    {
+      q: "Which number is to the right of 6 on the number line?",
+      options: ["5", "7", "4", "3"],
+      answer: 1,
+      explanation: "7 comes after 6 on the number line."
+    },
+    {
+      q: "What is the place value of 2 in 25?",
+      options: ["2", "20", "200", "5"],
+      answer: 1,
+      explanation: "2 is in tens place, so value is 20."
+    },
+    {
+      q: "Rearrange: 14, 12, 13 in ascending order.",
+      options: ["12, 13, 14", "14, 12, 13", "13, 14, 12", "12, 14, 13"],
+      answer: 0,
+      explanation: "Ascending order: 12, 13, 14."
+    },
+    {
+      q: "Which side is your left hand?",
+      options: ["Same as writing hand (for right-handed)", "Opposite of writing hand", "Middle", "Top"],
+      answer: 1,
+      explanation: "Left is opposite the writing hand for right-handed people."
+    },
+    {
+      q: "Which number is largest: 31, 13, 23?",
+      options: ["31", "13", "23", "None"],
+      answer: 0,
+      explanation: "31 is the largest among the options."
+    },
+    {
+      q: "What is the place value of 9 in 91?",
+      options: ["9", "90", "94", "91"],
+      answer: 1,
+      explanation: "9 is in tens place, so it's 90."
+    },
+    {
+      q: "What is between 55 and 59?",
+      options: ["46", "58", "60", "61"],
+      answer: 1,
+      explanation: "58 is between 55 and 59."
+    },
+    {
+      q: "Which number is to the right of 17 on the number line?",
+      options: ["15", "17", "14", "18"],
+      answer: 3,
+      explanation: "18 comes after 17 on the number line."
+    },
+    {
+      q: "Which number is to the right of 11 on the number line?",
+      options: ["9", "12", "3", "6"],
+      answer: 1,
+      explanation: "12 comes after 11 on the number line."
+    },
+    {
+      q: "Which is a reversed number of 92?",
+      options: ["24", "23", "29", "28"],
+      answer: 0,
+      explanation: "92 reversed is 29."
+    },
+  ]
+};
+  
+// Ensure the renderQuiz function references the correct object and is executed properly
+function renderQuiz() {
+    const container = document.getElementById("quizContent");
+    levels.forEach(level => {
+      const levelHeader = document.createElement("h2");
+      levelHeader.textContent = `${level} Level`;
+      container.appendChild(levelHeader);
+
+      const selectedQuestions = visualSpatialSkills[level] // Corrected reference to visualSpatialSkills
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+      selectedQuestions.forEach((q, idx) => {
+        const qDiv = document.createElement("div");
+        qDiv.classList.add("question");
+        qDiv.innerHTML = `<strong>${q.q}</strong>`; // Fixed syntax
+
+        q.options.forEach((opt, i) => {
+          const optionDiv = document.createElement("div");
+          optionDiv.classList.add("options");
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `${level}-${idx}`;
+          input.value = i;
+          input.required = true;
+          label.appendChild(input);
+          label.append(` ${opt}`);
+          optionDiv.appendChild(label);
+          qDiv.appendChild(optionDiv);
+        });
+        container.appendChild(qDiv);
+      });
+    });
+  }
+
+  renderQuiz();
+
+  document.getElementById("quizForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let total = 0;
+    let correct = 0;
+
+    levels.forEach(level => {
+      const selectedQuestions = visualSpatialSkills[level] // Corrected reference to visualSpatialSkills
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+      selectedQuestions.forEach((q, idx) => {
+        total++;
+        const selected = document.querySelector(`input[name="${level}-${idx}"]:checked`);
+        if (selected && parseInt(selected.value) === q.answer) {
+          correct++;
+        }
+      });
+    });
+    const overallPercentage = ((correct / total) * 100).toFixed(2);
+    let sign = "";
+    if (overallPercentage < 41) {
+      sign = "Strong signs of dyscalculia. Consultation recommended.";
+    } else if (overallPercentage < 71) {
+      sign = "Mild signs of dyscalculia. Practice recommended.";
+    } else {
+      sign = "No significant signs of dyscalculia.";
+    }
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = `
+      <h2>Results</h2>
+      <p>Total Questions: ${total}</p>
+      <p>Correct Answers: ${correct}</p>
+      <p>Overall Score: ${overallPercentage}%</p>
+      <p><strong>Assessment:</strong> ${sign}</p>
+    `;
+  });
+
+  function downloadResults() {
+    const results = [];
+    levels.forEach(level => {
+      results.push(`${level} Level:\n`);
+      const selectedQuestions = visualSpatialSkills[level] // Corrected reference to visualSpatialSkills
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+        selectedQuestions.forEach((q, idx) => {
+        const selected = document.querySelector(`input[name="${level}-${idx}"]:checked`);
+        if (selected) {
+          const selectedValue = parseInt(selected.value);
+          if (selectedValue === q.answer) {
+            results.push(`Q: ${q.q}\nYour Answer: ${q.options[selectedValue]}\nCorrect!\nExplanation: ${q.explanation}\n`);
+          } else {
+            results.push(`Q: ${q.q}\nYour Answer: ${q.options[selectedValue]}\nIncorrect.\nCorrect Answer: ${q.options[q.answer]}\nExplanation: ${q.explanation}\n`);
+          }
+        } else {
+          results.push(`Q: ${q.q}\nNo answer selected.\nCorrect Answer: ${q.options[q.answer]}\nExplanation: ${q.explanation}\n`);
+        }
+      });
+      results.push(`\n`);
+    });
+
+    const blob = new Blob([results.join('\n')], { type: 'text/plain' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'quiz_results.txt';
+    link.click();
+  }
+</script>
+    </body>
+</html>

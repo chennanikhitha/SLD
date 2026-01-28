@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Saarath - SLD Dashboard</title>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <style>
+      body {
+          margin: 0;
+          padding: 0;
+          font-family: "Segoe UI", sans-serif;
+          background-color: #eaf6ff;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          background: linear-gradient(to bottom right, #f0f4ff, #ffffff); /* soft blue to white */
+          margin: 0;
+          font-family: Arial, sans-serif;
+      }
+
+      header {
+          background-color: #dff4ff;
+          padding: 15px 30px;
+          font-size: 24px;
+          font-weight: bold;
+          color: #003366;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          z-index: 100;
+      }
+
+      header span {
+          font-family: "Segoe UI", sans-serif;
+          background: linear-gradient(to right, #00c6ff, #0072ff);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+          font-size: 32px; /* Slightly larger font size */
+          letter-spacing: 1px; /* Add a little letter spacing */
+      }
+
+      .main {
+          display: flex;
+          width: 80%;
+          max-width: 1200px;
+          height: 550px;
+          margin-top: 60px;
+          background-color: white;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .left-panel {
+          width: 80%;
+          background-color: #0072ff;
+          color: white;
+          padding: 20px;
+          font-size: 18px;
+          line-height: 1.5;
+          display: flex;
+          flex-direction: column;
+          overflow-y: auto;
+      }
+
+      .left-panel h2 {
+          color: #ffffff;
+          font-size: 24px;
+          margin-bottom: 15px;
+          border-bottom: 2px solid #ffffff;
+          padding-bottom: 5px;
+          text-align: center;
+      }
+
+      .left-panel p {
+          margin-bottom: 15px;
+      }
+
+      .left-panel .sld-image {
+          width: 100%;
+          max-width: 300px;
+          height: auto;
+          display: block;
+          margin-top: auto;
+          align-self: center;
+      }
+
+      .right-panel {
+          width: 80%;
+          padding: 20px;
+          background-color: #ffffff;
+          display: flex;
+          flex-direction: column;
+      }
+
+      .circle-tabs {
+          display: flex;
+          justify-content: center;
+          gap: 30px;
+          margin-bottom: 20px;
+      }
+
+      .circle-tab-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+      }
+
+      .circle-tab {
+          width: 100px;
+          height: 100px;
+          border-radius: 50%;
+          border: 3px solid #0072ff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: bold;
+          text-align: center;
+          font-size: 0;
+          cursor: pointer;
+          color: #0072ff;
+          background-color: white;
+          transition: all 0.3s ease;
+          overflow: hidden;
+      }
+
+      .circle-tab.active {
+          background: linear-gradient(to bottom, #00c6ff, #0072ff);
+          color: white;
+          border-color: #00c6ff;
+          transform: scale(1.05);
+      }
+
+      .circle-tab img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 50%;
+      }
+
+      .tab-button {
+          background: none;
+          border: none;
+          color: #0072ff;
+          font-weight: bold;
+          cursor: pointer;
+          margin-top: 5px;
+          padding: 5px 10px;
+          border-radius: 5px;
+          font-size: 12px;
+          transition: background-color 0.3s ease;
+      }
+
+      .tab-button.active {
+          color: #00c6ff;
+      }
+
+      .tab-button:hover {
+          background-color: #e0f7ff;
+      }
+
+      .content {
+          border-left: 5px solid #0072ff;
+          background-color: #f9f9f9;
+          padding: 15px;
+          border-radius: 8px;
+          flex-grow: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          font-size: 14px;
+          line-height: 1.4;
+      }
+
+      .content h2 {
+          color: #0072ff;
+          margin-top: 0;
+          font-size: 18px;
+          margin-bottom: 8px;
+      }
+
+      .content p {
+          margin-bottom: 10px;
+      }
+
+      .button-container {
+    display: flex;
+    gap: 10px;  /* Adjust the gap between the buttons */
+    justify-content: flex-start;  /* Align buttons to the left */
+}
+
+.explore-button, .back-button {
+    background-color: #0072ff;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+    width: 150px; /* Same width for both buttons */
+}
+
+/* Hover effects for both buttons */
+.explore-button:hover, .back-button:hover {
+    background-color: #0056b3;
+}
+
+/* Optional: Add space between buttons */
+.button-container {
+    display: flex;
+    gap: 20px; /* Space between the buttons */
+}
+
+
+
+      .hidden {
+          display: none;
+      }
+      /* User Profile Dropdown */
+.user-profile-dropdown {
+position: fixed;
+top: 20px;
+right: 30px;
+z-index: 1000;
+}
+
+.profile-icon {
+display: flex;
+align-items: center;
+cursor: pointer;
+background-color: white;
+border-radius: 50px;
+padding: 6px 12px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.profile-icon img {
+width: 30px;
+height: 30px;
+border-radius: 50%;
+margin-right: 8px;
+}
+
+.profile-icon span {
+font-weight: 500;
+font-size: 14px;
+}
+
+.dropdown-content {
+display: none;
+position: absolute;
+top: 45px;
+right: 0;
+background-color: white;
+min-width: 160px;
+border: 1px solid #ddd;
+border-radius: 8px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+z-index: 1001;
+}
+
+.dropdown-content a {
+padding: 10px 16px;
+display: block;
+color: #333;
+text-decoration: none;
+}
+
+.dropdown-content a:hover {
+background-color: #f2f2f2;
+}
+
+
+      @media (max-width: 768px) {
+          .main {
+              flex-direction: column;
+              width: 95%;
+              margin-top: 100px;
+              height: auto;
+          }
+          .left-panel, .right-panel {
+              width: 100%;
+              flex-direction: column;
+              align-items: center;
+          }
+          .left-panel h2 {
+              text-align: center;
+          }
+          .left-panel p {
+              text-align: center;
+          }
+          .left-panel .sld-image {
+              max-width: 80%;
+              margin-top: 15px;
+          }
+          .circle-tabs {
+              flex-wrap: wrap;
+              justify-content: space-around;
+              gap: 15px;
+          }
+          .circle-tab-container {
+              margin-bottom: 10px;
+          }
+          .circle-tab {
+              width: 80px;
+              height: 80px;
+          }
+          .circle-tab img {
+              width: 100%;
+              height: 100%;
+          }
+          .tab-button {
+              font-size: 10px;
+              padding: 3px 8px;
+          }
+      }
+  </style>
+</head>
+<body>
+    <div class="user-profile-dropdown">
+        <div class="profile-icon" onclick="toggleDropdown()">
+          <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="User Icon">
+          <span id="user-name">User</span>
+        </div>
+        <div class="dropdown-content" id="dropdownMenu">
+          <a href="profile.html">View Profile</a>
+          <a href="#" onclick="logout()">Logout</a>
+        </div>
+      </div>
+      
+    <header>
+        <span>Saarath</span>
+    </header>
+
+    <div class="main">
+        <div class="left-panel">
+            <h2>About Specific Learning Difficulties</h2>
+    <p>Learning difficulties can affect specific academic skills, even when overall intelligence is unaffected. The most commonly impacted areas are reading, writing, and math:</p>
+    <ul>
+      <li>
+        <strong>Reading Difficulties:</strong>
+        <p>Involve trouble recognizing words, linking letters to sounds, and understanding text. Children may read slowly, skip words, or struggle with comprehension.</p>
+      </li>
+      <li>
+        <strong>Writing Difficulties:</strong>
+        <p>Affect handwriting, spelling, and organizing ideas. Kids may find it hard to get their thoughts onto paper clearly or consistently.</p>
+      </li>
+      <li>
+        <strong>Math Difficulties:</strong>
+        <p>Cause problems with understanding numbers, remembering facts, and solving problems. Concepts like time, measurement, or basic operations may be confusing.</p>
+      </li>
+    </ul>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXF6PKQzXJyk5UvtZx1nx6Ny44rqtkW2JGEg&s" class="sld-image">
+        </div>
+
+        <div class="right-panel">
+            <div class="circle-tabs">
+                <div class="circle-tab-container">
+                    <div class="circle-tab active" onclick="showContent('dyslexia', this)">
+                        <img src="Dys.jpeg" alt="Dyslexia">
+                    </div>
+                    <button class="tab-button active" onclick="showContent('dyslexia', document.querySelector('.circle-tab-container:nth-child(1) .circle-tab'))">Reading</button>
+                </div>
+                <div class="circle-tab-container">
+                    <div class="circle-tab" onclick="showContent('dysgraphia', this)">
+                        <img src="Dgr.jpeg" alt="Dysgraphia">
+                    </div>
+                    <button class="tab-button" onclick="showContent('dysgraphia', document.querySelector('.circle-tab-container:nth-child(2) .circle-tab'))">Writing</button>
+                </div>
+                <div class="circle-tab-container">
+                    <div class="circle-tab" onclick="showContent('dyscalculia', this)">
+                        <img src="Dysc.jpeg" alt="Dyscalculia">
+                    </div>
+                    <button class="tab-button" onclick="showContent('dyscalculia', document.querySelector('.circle-tab-container:nth-child(3) .circle-tab'))">Math</button>
+                </div>
+            </div>
+
+            <div id="dyslexia" class="content">
+                <h2>Reading</h2>
+                <ul>
+                    <li><strong>Definition:</strong> Difficulty in connecting letters with sounds, recognizing words, and understanding written text. Children may read slowly, skip words, or guess unfamiliar words, leading to frustration over time.</li>
+                    
+                    <li><strong>Common Signs:</strong></li>
+                    <ul>
+                      <li>Difficulty recognizing letters and their sounds</li>
+                      <li>Trouble reading fluently or accurately</li>
+                      <li>Confusion when following written instructions</li>
+                      <li>Lack of interest in books or reading-related tasks</li>
+                    </ul>
+                  
+                    <li><strong>Why it Matters:</strong></li>
+                    <ul>
+                      <li>Reading is the foundation of learning across all subjects</li>
+                      <li>Reading difficulties can affect overall academic performance and self-confidence</li>
+                    </ul>
+                  </ul>
+                  
+                  
+                <div class="button-container">
+                  <a href="Dyslexia.html" class="explore-button">Explore Reading</a>
+                  <button class="back-button" onclick="goBack()">Back</button>
+              </div>
+              
+            </div>
+
+            <div id="dysgraphia" class="content hidden">
+                <h2>Writing</h2>
+<ul>
+  <li><strong>Definition:</strong>A learning challenge that affects a child's ability to write clearly and correctly. It may involve poor handwriting, trouble with spelling, or difficulty organizing ideas on paper.</li>
+
+  <li><strong>Common Signs:</strong></li>
+  <ul>
+    <li>Illegible or inconsistent handwriting</li>
+    <li>Difficulty with spelling and punctuation</li>
+    <li>Problems structuring sentences and paragraphs</li>
+    <li>Avoidance of writing tasks</li>
+  </ul>
+
+  <li><strong>Why it Matters:</strong></li>
+  <ul>
+    <li>Writing is key for communication and completing schoolwork.</li>
+    <li>Writing challenges can affect performance across subjects and lower self-esteem</li>
+  </ul>
+</ul>
+<div class="button-container">
+  <a href="Dysgraphia.html" class="explore-button">Explore writing</a>
+  <button class="back-button" onclick="goBack()">Back</button>
+</div>
+
+            </div>
+
+            <div id="dyscalculia" class="content hidden">
+                <h2>Math</h2>
+                <ul>
+                    <li><strong>Definition:</strong>A learning difficulty that affects how a child understands numbers, math concepts, and problem-solving. Children may struggle with basic operations, sequences, or understanding time and money.</li>
+                    
+                    <li><strong>Common Signs:</strong></li>
+                    <ul>
+                      <li>Difficulty recognizing or understanding numbers</li>
+                      <li>Struggles with basic operations (addition, subtraction, etc.)</li>
+                      <li>Confusion with time, dates, or directions</li>
+                      <li>Trouble solving word problems</li>
+                    </ul>
+                  
+                    <li><strong>Why it Matters:</strong></li>
+                    <ul>
+                      <li>Math is used daily for problem-solving and decision-making.</li>
+                      <li>Early support helps children develop logical reasoning and numerical confidence</li>
+                    </ul>
+                  </ul>
+                  
+<div class="button-container">
+  <a href="Dyscalculia.html" class="explore-button">Explore Math</a>
+  <button class="back-button" onclick="goBack()">Back</button>
+</div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCmydKOCvGC40CHlvlGxjc5OMFn83SWACo",
+            authDomain: "login-example-2cece.firebaseapp.com",
+            projectId: "login-example-2cece",
+            storageBucket: "login-example-2cece.appspot.com",
+            messagingSenderId: "791939189463",
+            appId: "1:791939189463:web:824292e832314527d5be92"
+        };
+  firebase.initializeApp(firebaseConfig);
+
+        function showContent(id, element) {
+            // Hide all content panels
+            document.querySelectorAll('.content').forEach(div => {
+                div.classList.add('hidden');
+            });
+
+            // Remove active class from all circle tabs and tab buttons
+            document.querySelectorAll('.circle-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected content and activate corresponding tab and button
+            document.getElementById(id).classList.remove('hidden');
+            const parentContainer = element.closest('.circle-tab-container');
+            if (parentContainer) {
+                parentContainer.querySelector('.circle-tab').classList.add('active');
+                parentContainer.querySelector('.tab-button').classList.add('active');
+            }
+        }
+        function toggleDropdown() {
+    const dropdown = document.getElementById("dropdownMenu");
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  }
+
+  window.onclick = function(event) {
+    if (!event.target.closest('.profile-icon')) {
+      document.getElementById("dropdownMenu").style.display = "none";
+    }
+  };
+
+  firebase.auth().onAuthStateChanged((user) => {
+    if (user) {
+      document.getElementById("user-name").innerText = user.displayName || user.email;
+    } else {
+      window.location.href = "login.html"; // redirect to login
+    }
+  });
+
+  function logout() {
+    firebase.auth().signOut().then(() => {
+      window.location.href = "lgn.html";
+    }).catch((error) => {
+      console.error("Logout error:", error);
+    });
+  }
+  function goBack() {
+    window.location.href = 'dsh.html';
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dysgraphia Assessment</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+    }
+
+    .nav-buttons {
+      background-color: #333;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .nav-buttons a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    .nav-buttons a.active {
+      text-decoration: underline;
+    }
+
+    .assessment-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+
+    .quiz-wrapper {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .quiz-wrapper h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .level {
+      margin-bottom: 25px;
+    }
+
+    .level h2 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      margin-bottom: 15px;
+    }
+
+    .question p {
+      margin: 0 0 5px;
+    }
+
+    .question label {
+      display: block;
+      margin-left: 15px;
+    }
+
+    button[type="submit"] {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 25px;
+      font-size: 16px;
+      background-color: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    #scoreChart {
+      display: block;
+      margin: 30px auto;
+      max-width: 400px;
+    }
+
+    .back-home {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .home-button {
+      text-decoration: none;
+      color: white;
+      background-color: #4caf50;
+      padding: 10px 20px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav-buttons">
+    <a href="index.html">Home</a>
+    <a href="dysgraphia.html" class="active">Dysgraphia</a>
+  </nav>
+
+  <div class="assessment-container">
+    <div class="quiz-wrapper">
+      <h1>Dysgraphia Assessment</h1>
+      <form id="quizForm">
+        <div id="question-sections"></div>
+        <button type="submit">Submit</button>
+      </form>
+      <div id="result"></div>
+      <canvas id="scoreChart" width="400" height="400"></canvas>
+      <div class="back-home">
+        <a href="index.html" class="home-button">Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = {
+      1: [
+        { q: "Which hand do you use to write?", a: "right", o: ["left", "right", "both", "not sure"] },
+        { q: "Can you trace the letter A?", a: "yes", o: ["yes", "no", "maybe", "not sure"] },
+        { q: "Which of these shows proper grip?", a: "✍", o: ["✍", "✊", "🤚", "✌"] },
+        { q: "Do your hands get tired after writing a sentence?", a: "yes", o: ["yes", "no", "sometimes", "not sure"] },
+        { q: "Which shows correct posture?", a: "🧍‍♂📄", o: ["🧍‍♂📄", "🪑📄", "🛌📄", "🏃📄"] }
+      ],
+      2: [
+        { q: "Which word is spelled correctly?", a: "friend", o: ["freind", "friend", "frend", "freindd"] },
+        { q: "Which letter comes after 'D'?", a: "E", o: ["C", "E", "F", "G"] },
+        { q: "Choose the correctly written word:", a: "dog", o: ["dgo", "gdo", "dog", "odg"] },
+        { q: "Which one is a lowercase letter?", a: "b", o: ["B", "D", "b", "P"] },
+        { q: "Which option shows letters written in a straight line?", a: "A B C D", o: ["A B C D", "A   B    C     D", "ABCD", "A\nB\nC\nD"] }
+      ],
+      3: [
+        { q: "Which sentence is correct?", a: "The cat is on the mat.", o: ["the cat is on the mat", "Cat the mat on is", "Mat is cat the on", "The cat is on the mat."] },
+        { q: "What punctuation ends a question?", a: "?", o: [".", "!", "?", ","] },
+        { q: "Which one is a complete sentence?", a: "She likes to draw.", o: ["Draw she", "Likes drawing", "She likes to draw.", "Draws"] },
+        { q: "Choose the grammatically correct sentence:", a: "He runs fast.", o: ["He run fast", "He running fast", "He runs fast.", "Fast runs he"] },
+        { q: "Pick the correct word: Their/There/They’re going home.", a: "They’re", o: ["Their", "There", "They’re", "They"] }
+      ],
+      4: [
+        { q: "Can you copy this sentence in under 20 seconds? 'The quick brown fox jumps over the lazy dog'", a: "yes", o: ["yes", "no", "not sure"] },
+        { q: "How evenly spaced are your letters?", a: "evenly", o: ["evenly", "unevenly", "crowded", "far apart"] },
+        { q: "Does your handwriting size stay consistent?", a: "yes", o: ["yes", "no", "sometimes", "not sure"] }
+      ],
+      5: [
+        { q: "Which of these is a square?", a: "■", o: ["●", "■", "▲", "◆"] },
+        { q: "Which one has symmetrical halves?", a: "⚖", o: ["⚖", "⛵", "🪁", "☂"] },
+        { q: "Which shape has three sides?", a: "triangle", o: ["circle", "triangle", "square", "rectangle"] }
+      ],
+      6: [
+        { q: "Rearrange 'tca' to make a word.", a: "cat", o: ["act", "tac", "cat", "cta"] },
+        { q: "Form a word from: d, o, g", a: "dog", o: ["god", "dog", "gdo", "odg"] },
+        { q: "Make a word using: 'r', 'a', 't'", a: "rat", o: ["tar", "art", "rat", "tra"] },
+        {
+          q: "Try writing this word neatly by hand: 'elephant'. Did you do it?",
+          a: "yes",
+          o: ["yes", "no", "tried but hard", "not sure"]
+        }
+      ]
+    };
+  
+    const form = document.getElementById("quizForm");
+    const sectionContainer = document.getElementById("question-sections");
+    let correctAnswers = {};
+  
+    Object.entries(questions).forEach(([level, qs]) => {
+      const section = document.createElement("div");
+      section.className = "level";
+      section.innerHTML = `<h2>Level ${level}</h2>`;
+      qs.forEach((q, i) => {
+        const id = `level${level}_${i + 1}`;
+        correctAnswers[id] = q.a;
+        section.innerHTML += `<div class="question"><p>${i + 1}. ${q.q}</p>`;
+        q.o.forEach(opt => {
+          section.innerHTML += `<label><input type="radio" name="${id}" value="${opt}"> ${opt}</label>`;
+        });
+        section.innerHTML += `</div>`;
+      });
+      sectionContainer.appendChild(section);
+    });
+  
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      let score = 0;
+      let total = Object.keys(correctAnswers).length;
+      let unanswered = [];
+      let levelScores = {};
+  
+      for (let i = 1; i <= Object.keys(questions).length; i++) {
+        levelScores[i] = 0;
+      }
+  
+      for (const name in correctAnswers) {
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        const level = name.split("_")[0].replace("level", "");
+  
+        if (!selected) {
+          unanswered.push(name);
+        } else if (selected.value.toLowerCase() === correctAnswers[name].toLowerCase()) {
+          score++;
+          levelScores[level]++;
+        }
+      }
+  
+      if (unanswered.length > 0) {
+        alert("Please answer all questions before submitting.");
+        return;
+      }
+  
+      const percentage = ((score / total) * 100).toFixed(2);
+      document.getElementById("result").innerHTML = `<h3>Your Score: ${score}/${total} (${percentage}%)</h3>`;
+  
+      const ctx = document.getElementById("scoreChart").getContext("2d");
+      if (window.scorePieChart) window.scorePieChart.destroy();
+  
+      window.scorePieChart = new Chart(ctx, {
+        type: "pie",
+        data: {
+          labels: Object.keys(levelScores).map(l => `Level ${l}`),
+          datasets: [{
+            label: "Correct Answers",
+            data: Object.values(levelScores),
+            backgroundColor: ["#4caf50", "#2196f3", "#ff9800", "#9c27b0", "#f44336", "#00bcd4"]
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { position: 'bottom' },
+            title: {
+              display: true,
+              text: "Correct Answers by Level"
+            }
+          }
+        }
+      });
+    });
+  </script>  
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Visual Motor Integration – Dysgraphia Assessment</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    h1 {
+      background-color: #2c3e50;
+      color: white;
+      padding: 20px;
+    }
+
+    .grade-buttons button {
+      margin: 10px;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      background-color: #3498db;
+      color: white;
+      border-radius: 6px;
+    }
+
+    .question-container {
+      margin: 30px auto;
+      padding: 20px;
+      width: 80%;
+      max-width: 600px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .mcq-option {
+      display: block;
+      margin: 10px auto;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #2ecc71;
+      border: none;
+      color: white;
+      border-radius: 5px;
+    }
+
+    #timer {
+      font-size: 20px;
+      margin: 10px;
+      font-weight: bold;
+      color: #e74c3c;
+    }
+
+    #result-container {
+      margin: 30px auto;
+      padding: 20px;
+      width: 90%;
+      max-width: 600px;
+      background-color: #f7f7f7;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: none;
+      text-align: center;
+    }
+
+    #result-container h2 {
+      margin-top: 0;
+    }
+
+    #assessment-completed {
+      color: green;
+      font-weight: bold;
+      font-size: 1.2em;
+      margin-bottom: 15px;
+    }
+
+    .result-box {
+      display: inline-block;
+      width: 45%;
+      padding: 15px;
+      margin: 5px;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 16px;
+      background-color: #e9e9e9;
+    }
+
+    .result-box strong {
+      display: block;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .total-box span {
+      color: blue;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    .correct-box span {
+      color: #2ecc71;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    .incorrect-box span {
+      color: #e74c3c;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    .score-box {
+      width: 100%;
+    }
+
+    .score-box span {
+      color: blue;
+      font-size: 2em;
+      font-weight: bold;
+    }
+
+    #resultChart {
+      margin: 20px auto;
+      width: 200px;
+      height: 200px;
+    }
+
+    .legend-container {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .legend-item {
+      display: inline-block;
+      margin: 0 15px;
+      font-size: 14px;
+    }
+
+    .legend-color {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .correct-color {
+      background-color: #20c997;
+    }
+
+    .incorrect-color {
+      background-color: #ff6b6b;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 60%;
+      margin: 10px 0;
+    }
+
+    button {
+      border-radius: 6px;
+      margin: 5px;
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      background-color: #555;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Visual Motor Integration – Dysgraphia Assessment</h1>
+  <div class="grade-buttons">
+    <button onclick="selectGrade('1-3')">Grade 1–3</button>
+    <button onclick="selectGrade('4-5')">Grade 4–5</button>
+    <button onclick="selectGrade('6-7')">Grade 6–7</button>
+  </div>
+
+  <div class="question-container" id="question-container" style="display:none;"></div>
+  <div id="timer"></div>
+  <div id="result" style="display:none;"></div>
+  <div id="result-container" style="display:none;">
+    <h2 id="assessment-completed">Assessment Completed!</h2>
+    <div class="result-box total-box"><strong>Total Questions</strong> <span id="total-questions"></span></div>
+    <div class="result-box correct-box"><strong>Correct Answers</strong> <span id="correct-answers"></span></div>
+    <div class="result-box incorrect-box"><strong>Incorrect Answers</strong> <span id="incorrect-answers"></span></div>
+    <div class="result-box score-box"><strong>Overall Score</strong> <span id="overall-score"></span></div>
+    <canvas id="resultChart"></canvas>
+    <div class="legend-container">
+      <span class="legend-item"><span class="legend-color correct-color"></span> Correct Answers</span>
+      <span class="legend-item"><span class="legend-color incorrect-color"></span> Incorrect Answers</span>
+    </div>
+    <button onclick="location.reload()">Back to Home</button>
+    <button onclick="downloadPDF()" style="margin-top: 15px;">Download PDF</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+  <script>
+    const questionsByGrade = {
+      "1-3": [
+        { question: "Which shape has three sides?", options: ["Square", "Triangle", "Circle"], answer: "Triangle" },
+        { question: "Which one is a circle?", options: ["🔺", "🔵", "⬛"], answer: "🔵" },
+        { question: "What shape has four equal sides?", options: ["Rectangle", "Square", "Triangle"], answer: "Square" },
+        { question: "Which of these is round?", options: ["🟢", "🔷", "⬛"], answer: "🟢" },
+        { question: "Which is not a straight line?", options: ["📐", "🌀", "📏"], answer: "🌀" },
+        { question: "Which shape looks like a stop sign?", options: ["Hexagon", "Octagon", "Circle"], answer: "Octagon" },
+        { question: "Which one has no corners?", options: ["Triangle", "Circle", "Square"], answer: "Circle" },
+        { question: "Which shape has five sides?", options: ["Pentagon", "Hexagon", "Square"], answer: "Pentagon" },
+        { question: "Which shape looks like a door?", options: ["Circle", "Rectangle", "Triangle"], answer: "Rectangle" },
+        { question: "Which shape is similar to a ball?", options: ["Cube", "Sphere", "Pyramid"], answer: "Sphere" },
+        { question: "Which shape has the most sides?", options: ["Triangle", "Square", "Hexagon"], answer: "Hexagon" },
+        { question: "Which shape has all sides equal?", options: ["Rectangle", "Square", "Triangle"], answer: "Square" },
+        { question: "Which shape looks like a pizza slice?", options: ["Circle", "Triangle", "Square"], answer: "Triangle" }
+      ],
+      "4-5": [
+        { question: "Which object has symmetry?", options: ["Butterfly", "Spoon", "Shoe"], answer: "Butterfly" },
+        { question: "Which image shows a mirror reflection?", options: ["🚗", "↔", "🔄"], answer: "↔" },
+        { question: "Choose the shape that rotates the same.", options: ["⏺", "🔄", "🌀"], answer: "🔄" },
+        { question: "Which shape matches after flipping?", options: ["⬜", "🔁", "🔄"], answer: "🔁" },
+        { question: "Which object shows left-right confusion?", options: ["👈👉", "🔄", "⬆⬇"], answer: "👈👉" },
+        { question: "What object has vertical symmetry?", options: ["Heart", "Banana", "Spoon"], answer: "Heart" },
+        { question: "Which figure shows rotation?", options: ["↻", "↩", "↔"], answer: "↻" },
+        { question: "Which letter is symmetrical?", options: ["A", "F", "R"], answer: "A" },
+        { question: "Which shape has rotational symmetry?", options: ["Rectangle", "Square", "Trapezoid"], answer: "Square" },
+        { question: "Which image shows a reflection?", options: ["🔃", "🔁", "↔"], answer: "↔" },
+        { question: "Which shape doesn't have line symmetry?", options: ["Circle", "Square", "Parallelogram"], answer: "Parallelogram" },
+        { question: "Which object is asymmetrical?", options: ["Butterfly", "Human face", "Tree"], answer: "Tree" },
+        { question: "Which transformation shows a flip?", options: ["Slide", "Turn", "Flip"], answer: "Flip" }
+      ],
+      "6-7": [
+        { question: "Which figure has both rotational and reflective symmetry?", options: ["Star", "Triangle", "Circle"], answer: "Star" },
+        { question: "Which image best shows perspective drawing?", options: ["🏞", "📐", "📸"], answer: "🏞" },
+        { question: "Choose the image that looks rotated:", options: ["🌀", "🔃", "🔄"], answer: "🔄" },
+        { question: "Which image best represents a mirror image?", options: ["↔", "🔄", "🔁"], answer: "↔" },
+        { question: "Which shows rotational symmetry?", options: ["🌸", "🍁", "🍃"], answer: "🌸" },
+        { question: "Which is most symmetrical?", options: ["Circle", "Line", "Shoe"], answer: "Circle" },
+        { question: "Which image is flipped horizontally?", options: ["↔", "🔁", "🔃"], answer: "↔" },
+        { question: "Which 3D shape has all faces equal?", options: ["Cube", "Pyramid", "Cylinder"], answer: "Cube" },
+        { question: "Which transformation changes size?", options: ["Rotation", "Reflection", "Dilation"], answer: "Dilation" },
+        { question: "Which shape has infinite symmetry lines?", options: ["Square", "Circle", "Equilateral triangle"], answer: "Circle" },
+        { question: "Which shows isometric transformation?", options: ["Translation", "Stretching", "Skewing"], answer: "Translation" },
+        { question: "Which shape has 120° rotational symmetry?", options: ["Hexagon", "Square", "Pentagon"], answer: "Hexagon" },
+        { question: "Which is not a rigid transformation?", options: ["Rotation", "Reflection", "Scaling"], answer: "Scaling" },
+        { question: "Which shows perspective distortion?", options: ["🔍", "📐", "📷"], answer: "📷" }
+      ]
+    };
+
+    let currentGrade = '';
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let timerInterval;
+
+    const questionContainer = document.getElementById("question-container");
+    const timerDisplay = document.getElementById("timer");
+    const resultDisplay = document.getElementById("result");
+    const resultContainer = document.getElementById("result-container");
+    const totalQuestionsSpan = document.getElementById("total-questions");
+    const correctAnswersSpan = document.getElementById("correct-answers");
+    const incorrectAnswersSpan = document.getElementById("incorrect-answers");
+    const overallScoreSpan = document.getElementById("overall-score");
+    const resultChartCanvas = document.getElementById("resultChart");
+    let resultChart;
+
+    function selectGrade(grade) {
+      currentGrade = grade;
+      currentQuestionIndex = 0;
+      score = 0;
+      document.querySelector(".grade-buttons").style.display = "none";
+      questionContainer.style.display = "block";
+      resultContainer.style.display = "none";
+      resultDisplay.innerHTML = '';
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const questions = questionsByGrade[currentGrade];
+      const question = questions[currentQuestionIndex];
+      questionContainer.innerHTML = `
+        <h3 id="question-text">${question.question}</h3>
+        <button onclick="speakQuestion()" style="margin-bottom: 10px; background: #8e44ad; color: white;">🔊 Speak</button>
+      `;
+
+      question.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(option);
+        btn.className = "mcq-option";
+        questionContainer.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function speakQuestion() {
+      const text = document.getElementById("question-text").innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.95;
+      speechSynthesis.speak(utterance);
+    }
+
+    function startTimer() {
+      let timeLeft = 15;
+      timerDisplay.textContent = `Time: ${timeLeft}s`;
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = `Time: ${timeLeft}s`;
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          checkAnswer(null);
+        }
+      }, 1000);
+    }
+
+    function checkAnswer(selected) {
+      clearInterval(timerInterval);
+      const questions = questionsByGrade[currentGrade];
+      const correct = questions[currentQuestionIndex].answer;
+
+      if (selected === correct) {
+        score++;
+        resultDisplay.textContent = "Correct!";
+      } else {
+        resultDisplay.textContent = `Wrong! Correct answer: ${correct}`;
+      }
+
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        setTimeout(() => {
+          resultDisplay.textContent = "";
+          loadQuestion();
+        }, 1500);
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      questionContainer.style.display = "none";
+      timerDisplay.textContent = "";
+      resultDisplay.style.display = "none";
+      resultContainer.style.display = "block";
+
+      const total = questionsByGrade[currentGrade].length;
+      const wrong = total - score;
+      const percentage = Math.round((score / total) * 100);
+
+      document.getElementById("total-questions").textContent = total;
+      document.getElementById("correct-answers").textContent = score;
+      document.getElementById("incorrect-answers").textContent = wrong;
+      document.getElementById("overall-score").textContent = `${percentage}%`;
+
+      if (resultChart) {
+        resultChart.destroy();
+      }
+
+      const ctx = resultChartCanvas.getContext("2d");
+      resultChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: ['Correct Answers', 'Incorrect Answers'],
+          datasets: [{
+            data: [score, wrong],
+            backgroundColor: ['#20c997', '#ff6b6b']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+    }
+
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      // Add title
+      doc.setFontSize(18);
+      doc.text("Visual Motor Integration Assessment Results", 10, 10);
+
+      // Add score details
+      doc.setFontSize(14);
+      doc.text(`Grade: ${currentGrade}`, 10, 20);
+      doc.text(`Total Questions: ${questionsByGrade[currentGrade].length}`, 10, 30);
+      doc.text(`Correct Answers: ${score}`, 10, 40);
+      const wrong = questionsByGrade[currentGrade].length - score;
+      doc.text(`Incorrect Answers: ${wrong}`, 10, 50);
+      const percentage = Math.round((score / questionsByGrade[currentGrade].length) * 100);
+      doc.text(`Overall Score: ${percentage}%`, 10, 60);
+
+      // Add question details
+      let yPosition = 70;
+      questionsByGrade[currentGrade].forEach((q, index) => {
+        doc.text(`${index + 1}. ${q.question}`, 10, yPosition);
+        yPosition += 10;
+        doc.text(`   Correct Answer: ${q.answer}`, 10, yPosition);
+        yPosition += 10;
+
+        // Add a new page if content exceeds the page height
+        if (yPosition > 270) {
+          doc.addPage();
+          yPosition = 10;
+        }
+      });
+
+      // Save the PDF
+      doc.save("Visual_Motor_Integration_Results.pdf");
+    }
+  </script>
+</body>
+</html>

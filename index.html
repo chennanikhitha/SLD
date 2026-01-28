@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Ludiflex | Learning Platform</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <style>
+        .language-select {
+            margin-left: 1rem;
+            padding: 4px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="wrapper">
+        <nav class="nav">
+            <!-- Logo -->
+            <div class="nav-logo" style="text-align: left;">
+    <img src="logo.jpg" alt="Logo" style="height: 60px;" />
+    <div>
+        <p data-i18n="logoText" style="margin: 0; font-weight: bold; color: #06232d; font-size: 25px;">SAARATH</p>
+        <p style="margin: 0; font-size: 12px; color: #024b5f;">– Smart Assessments for Brighter Futures...</p>
+    </div>
+</div>
+
+
+
+            <!-- Navigation Menu -->
+            <div class="nav-menu">
+                <ul>
+                    <li><a href="about.html" class="link" data-i18n="about">About</a></li>
+                    <li><a href="dyslxia.html" class="link" data-i18n="dyslexia">Dyslexia</a></li>
+                    <li><a href="dysgrp.html" class="link" data-i18n="dysgraphia">Dysgraphia</a></li>
+                    <li><a href="dyscal.html" class="link" data-i18n="dyscalculia">Dyscalculia</a></li>
+                </ul>
+            </div>
+
+            <!-- Language Selector -->
+            <select id="languageSelect" class="language-select">
+                <option value="en">English</option>
+                <option value="te">తెలుగు</option>
+            </select>
+
+            <!-- Sign In / Sign Up Buttons -->
+            <div class="nav-button">
+                <button class="btn white-btn" onclick="redirectToLogin()" data-i18n="signin">Sign In</button>
+                <button class="btn" onclick="redirectToRegister()" data-i18n="signup">Sign Up</button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="nav-menu-btn">
+                <i class="bx bx-menu"></i>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Our Topics Section -->
+    <div class="topics-section">
+        <h2 data-i18n="ourTopics">Our Topics</h2>
+        <div class="topics-container">
+            <div class="topic-card" onclick="navigate('dyslexia.html')">
+                <img src="images/dyslexia.jpg" alt="Dyslexia" />
+                <div class="topic-overlay"><h3 data-i18n="dyslexia">Dyslexia</h3></div>
+            </div>
+
+            <div class="topic-card" onclick="navigate('dyscalculia.html')">
+                <img src="images/dyscalculia.jpg" alt="Dyscalculia" />
+                <div class="topic-overlay"><h3 data-i18n="dyscalculia">Dyscalculia</h3></div>
+            </div>
+
+            <div class="topic-card" onclick="navigate('dysgraphia.html')">
+                <img src="images/dysgraphia.jpg" alt="Dysgraphia" />
+                <div class="topic-overlay"><h3 data-i18n="dysgraphia">Dysgraphia</h3></div>
+            </div>
+
+            <div class="topic-card">
+                <img src="images/technology.jpg" alt="Technology" />
+                <div class="topic-overlay"><h3 data-i18n="technology">Technology</h3></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Section -->
+    <script>
+        function redirectToLogin() {
+            window.location.href = "lgn.html";
+        }
+
+        function redirectToRegister() {
+            window.location.href = "register.html";
+        }
+
+        function navigate(page) {
+            window.location.href = page;
+        }
+
+        const translations = {
+            en: {
+                logoText: "SAARATH",
+                about: "About",
+                dyslexia: "Dyslexia",
+                dysgraphia: "Dysgraphia",
+                dyscalculia: "Dyscalculia",
+                technology: "Technology",
+                ourTopics: "Our Topics",
+                signin: "Sign In",
+                signup: "Sign Up"
+            },
+            te: {
+                logoText: "సారత్",
+                about: "గురించి",
+                dyslexia: "డిస్‌లెక్సియా",
+                dysgraphia: "డిస్‌గ్రాఫియా",
+                dyscalculia: "డిస్‌క్యాల్క్యులియా",
+                technology: "సాంకేతికత",
+                ourTopics: "మా విషయాలు",
+                signin: "ప్రవేశించండి",
+                signup: "చేరండి"
+            }
+        };
+
+        function setLanguage(lang) {
+            localStorage.setItem("lang", lang);
+            document.querySelectorAll("[data-i18n]").forEach(elem => {
+                const key = elem.getAttribute("data-i18n");
+                if (translations[lang] && translations[lang][key]) {
+                    elem.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const section = document.querySelector(".topics-section");
+
+            // Fade-in animation
+            const observer = new IntersectionObserver(
+                ([entry]) => {
+                    if (entry.isIntersecting) {
+                        section.classList.add("visible");
+                    }
+                },
+                { threshold: 0.5 }
+            );
+            observer.observe(section);
+
+            // Load saved language
+            const languageSelect = document.getElementById("languageSelect");
+            const savedLang = localStorage.getItem("lang") || "en";
+            languageSelect.value = savedLang;
+            setLanguage(savedLang);
+
+            languageSelect.addEventListener("change", () => {
+                const selectedLang = languageSelect.value;
+                setLanguage(selectedLang);
+            });
+        });
+    </script>
+</body>
+</html>

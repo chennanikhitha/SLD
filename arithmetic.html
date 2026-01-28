@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arithmetic Skills Test</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background-color: #f0f2f5; padding: 20px; }
+    .section-title { font-size: 1.5rem; font-weight: bold; margin-top: 30px; margin-bottom: 10px; }
+    .card { padding: 15px; margin-bottom: 15px; }
+    .submit-btn { margin-top: 30px; }
+    #resultSection { margin-top: 40px; display: none; }
+    .back-btn { margin-top: 20px; }
+    #chart-container {
+      width: 300px;
+      height: 300px;
+      margin: auto;
+    }
+    #scoreChart {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="mb-4">Arithmetic Skills Test</h2>
+    <form id="arithmeticForm">
+        <div class="section-title">Easy Level</div>
+        <div class="card"><p>1. What is 2 + 3?</p><label><input type="radio" name="q1" value="4"> 4</label><br><label><input type="radio" name="q1" value="5"> 5</label><br><label><input type="radio" name="q1" value="6"> 6</label></div>
+        <div class="card"><p>2. What is 5 - 2?</p><label><input type="radio" name="q2" value="2"> 2</label><br><label><input type="radio" name="q2" value="3"> 3</label><br><label><input type="radio" name="q2" value="4"> 4</label></div>
+        <div class="card"><p>3. What is 1 + 6?</p><label><input type="radio" name="q3" value="6"> 6</label><br><label><input type="radio" name="q3" value="7"> 7</label><br><label><input type="radio" name="q3" value="8"> 8</label></div>
+        <div class="card"><p>4. What is 4 - 1?</p><label><input type="radio" name="q4" value="2"> 2</label><br><label><input type="radio" name="q4" value="3"> 3</label><br><label><input type="radio" name="q4" value="4"> 4</label></div>
+        <div class="card"><p>5. What is 3 + 2?</p><label><input type="radio" name="q5" value="4"> 4</label><br><label><input type="radio" name="q5" value="5"> 5</label><br><label><input type="radio" name="q5" value="6"> 6</label></div>
+        <div class="card"><p>6. What is 6 - 3?</p><label><input type="radio" name="q6" value="2"> 2</label><br><label><input type="radio" name="q6" value="3"> 3</label><br><label><input type="radio" name="q6" value="4"> 4</label></div>
+        <div class="card"><p>7. What is 7 - 5?</p><label><input type="radio" name="q7" value="1"> 1</label><br><label><input type="radio" name="q7" value="2"> 2</label><br><label><input type="radio" name="q7" value="3"> 3</label></div>
+  
+        <!-- Medium Level -->
+        <div class="section-title">Medium Level</div>
+        <div class="card"><p>8. What is 8 + 6?</p><label><input type="radio" name="q8" value="13"> 13</label><br><label><input type="radio" name="q8" value="14"> 14</label><br><label><input type="radio" name="q8" value="15"> 15</label></div>
+        <div class="card"><p>9. What is 12 - 7?</p><label><input type="radio" name="q9" value="4"> 4</label><br><label><input type="radio" name="q9" value="5"> 5</label><br><label><input type="radio" name="q9" value="6"> 6</label></div>
+        <div class="card"><p>10. What is 5 + 9?</p><label><input type="radio" name="q10" value="13"> 13</label><br><label><input type="radio" name="q10" value="14"> 14</label><br><label><input type="radio" name="q10" value="15"> 15</label></div>
+        <div class="card"><p>11. What is 10 - 3?</p><label><input type="radio" name="q11" value="6"> 6</label><br><label><input type="radio" name="q11" value="7"> 7</label><br><label><input type="radio" name="q11" value="8"> 8</label></div>
+        <div class="card"><p>12. What is 4 × 2?</p><label><input type="radio" name="q12" value="7"> 7</label><br><label><input type="radio" name="q12" value="8"> 8</label><br><label><input type="radio" name="q12" value="9"> 9</label></div>
+        <div class="card"><p>13. What is 18 - 9?</p><label><input type="radio" name="q13" value="8"> 8</label><br><label><input type="radio" name="q13" value="9"> 9</label><br><label><input type="radio" name="q13" value="10"> 10</label></div>
+        <div class="card"><p>14. What is 6 + 7?</p><label><input type="radio" name="q14" value="12"> 12</label><br><label><input type="radio" name="q14" value="13"> 13</label><br><label><input type="radio" name="q14" value="14"> 14</label></div>
+
+      <button type="button" class="btn btn-primary submit-btn" onclick="submitTest()">Submit</button>
+      <button type="button" class="btn btn-secondary back-btn" onclick="history.back()">Back</button>
+    </form>
+
+    <div id="resultSection">
+      <h3 class="mt-4">Your Score</h3>
+      <div id="chart-container">
+        <canvas id="scoreChart"></canvas>
+      </div>
+      <div id="explanations" class="mt-4"></div>
+    </div>
+  </div>
+
+  <script>
+    const correctAnswers = {
+      q1: "5", q2: "3", q3: "7", q4: "3", q5: "5", q6: "3", q7: "2",
+      q8: "14", q9: "5", q10: "14", q11: "7", q12: "8", q13: "9", q14: "13"
+    };
+
+    const explanations = {
+      q1: "2 + 3 = 5", q2: "5 - 2 = 3", q3: "1 + 6 = 7", q4: "4 - 1 = 3",
+      q5: "3 + 2 = 5", q6: "6 - 3 = 3", q7: "7 - 5 = 2", q8: "8 + 6 = 14",
+      q9: "12 - 7 = 5", q10: "5 + 9 = 14", q11: "10 - 3 = 7", q12: "4 × 2 = 8",
+      q13: "18 - 9 = 9", q14: "6 + 7 = 13"
+    };
+
+    let chartInstance = null; // 👈 Track the existing chart to avoid duplicates
+
+    function submitTest() {
+      const totalQuestions = Object.keys(correctAnswers).length;
+      let correctCount = 0;
+      let allAnswered = true;
+
+      const explanationsDiv = document.getElementById("explanations");
+      explanationsDiv.innerHTML = "<h4>Explanations:</h4>";
+
+      for (let i = 1; i <= totalQuestions; i++) {
+        const selected = document.querySelector(`input[name=q${i}]:checked`);
+        const correct = correctAnswers[`q${i}`];
+        if (!selected) {
+          allAnswered = false;
+          break;
+        }
+
+        const explanation = document.createElement("p");
+        explanation.innerHTML = `<strong>Q${i}:</strong> ${explanations[`q${i}`]}<br>
+          <em>Your answer: ${selected.value}</em> - ${
+            selected.value === correct
+              ? '<span style="color:green">Correct</span>'
+              : `<span style="color:red">Incorrect</span> (Correct: ${correct})`
+          }`;
+        explanationsDiv.appendChild(explanation);
+
+        if (selected.value === correct) correctCount++;
+      }
+
+      if (!allAnswered) {
+        alert("Please answer all the questions before submitting.");
+        return;
+      }
+
+      const scorePercent = Math.round((correctCount / totalQuestions) * 100);
+      document.getElementById("resultSection").style.display = "block";
+
+      const ctx = document.getElementById("scoreChart").getContext("2d");
+
+      // 🔄 Destroy existing chart if present
+      if (chartInstance !== null) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: "pie",
+        data: {
+          labels: ["Correct", "Incorrect"],
+          datasets: [{
+            data: [correctCount, totalQuestions - correctCount],
+            backgroundColor: ["#4caf50", "#f44336"],
+            borderColor: "#ffffff",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: false,
+          plugins: {
+            legend: { position: 'bottom' },
+            title: {
+              display: true,
+              text: `You scored ${scorePercent}%`
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

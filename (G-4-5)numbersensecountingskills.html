@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dyscalculia Assessment - Grades 4 and 5</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* General Styling */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    h1 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 40px;
+      color: #555;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+    }
+
+    /* Question Styling */
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .question:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .question strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .options label {
+      display: block;
+      margin-left: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .options input[type="radio"] {
+      margin-right: 10px;
+    }
+    .back-button {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-bottom: 20px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 16px;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-button:hover {
+      background-color: #0056b3;
+    }
+
+    /* Button Styling */
+    button {
+      padding: 10px 15px;
+      margin: 10px 5px 0 0;
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    /* Results Section Styling */
+    #result {
+      margin-top: 40px;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    #result canvas {
+      display: block;
+      margin: 20px auto;
+      max-width: 400px;
+    }
+
+    /* Explanation Styling */
+    .explanation {
+      color: green;
+      font-style: italic;
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #e6ffe6;
+      border-radius: 5px;
+    }
+
+    /* Print and Download Buttons */
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      button {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      #result canvas {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Number Sense - Counting Skills Assessment - Grades 4 and 5</h1>
+  <a href="dyscalculia_ass.html" class="back-button">⬅ Back to Assessment</a>
+  <form id="quizForm">
+    <div id="quizContent"></div>
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="result">
+    <canvas id="resultChart" width="400" height="400"></canvas>
+    <button onclick="window.print()">🖨 Print Results</button>
+    <button onclick="downloadResults()">📄 Download Results</button>
+  </div>
+
+  <script>
+    const levels = ['Easy', 'Medium', 'Hard'];
+    const questions = {
+  Easy: [
+    {
+      q: "Which number is a prime number?",
+      options: ["15", "21", "17", "27"],
+      answer: 2,
+      explanation: "17 is a prime number because it has only two factors: 1 and itself."
+    },
+    {
+      q: "What is the value of 3² + 4²?",
+      options: ["12", "25", "49", "30"],
+      answer: 1,
+      explanation: "3² = 9, 4² = 16, 9 + 16 = 25."
+    },
+    {
+      q: "Which number is even and greater than 20?",
+      options: ["19", "21", "22", "25"],
+      answer: 2,
+      explanation: "22 is an even number and greater than 20."
+    },
+    {
+      q: "What comes after 999?",
+      options: ["1000", "1001", "9999", "1010"],
+      answer: 0,
+      explanation: "1000 comes after 999 in the number sequence."
+    },
+    {
+      q: "Which of these is a multiple of 5?",
+      options: ["12", "18", "25", "29"],
+      answer: 2,
+      explanation: "25 is a multiple of 5 (5 × 5 = 25)."
+    },
+    {
+      q: "What is the smallest 2-digit number?",
+      options: ["1", "9", "10", "11"],
+      answer: 2,
+      explanation: "10 is the smallest 2-digit number."
+    },
+    {
+      q: "Which number is odd?",
+      options: ["2", "4", "6", "9"],
+      answer: 3,
+      explanation: "9 is an odd number."
+    },
+    {
+      q: "What is 7 + 6?",
+      options: ["11", "13", "14", "12"],
+      answer: 1,
+      explanation: "7 + 6 = 13."
+    }
+  ],
+  Medium: [
+    {
+      q: "What is the smallest 4-digit number divisible by 9?",
+      options: ["1001", "1008", "1000", "1005"],
+      answer: 1,
+      explanation: "1008 is the first 4-digit number divisible by 9."
+    },
+    {
+      q: "What is the product of the first 3 prime numbers?",
+      options: ["15", "30", "10", "7"],
+      answer: 1,
+      explanation: "2 × 3 × 5 = 30."
+    },
+    {
+      q: "Which number is divisible by both 3 and 4?",
+      options: ["12", "18", "16", "24"],
+      answer: 0,
+      explanation: "12 is divisible by both 3 and 4 (3×4=12)."
+    },
+    {
+      q: "What is 144 ÷ 12?",
+      options: ["10", "11", "12", "13"],
+      answer: 2,
+      explanation: "144 divided by 12 equals 12."
+    },
+    {
+      q: "What is 9 × 7?",
+      options: ["56", "63", "72", "61"],
+      answer: 1,
+      explanation: "9 × 7 = 63."
+    },
+    {
+      q: "What is the next prime number after 11?",
+      options: ["12", "13", "14", "15"],
+      answer: 1,
+      explanation: "13 is the next prime number after 11."
+    },
+    {
+      q: "Which of these is a square number?",
+      options: ["20", "25", "30", "35"],
+      answer: 1,
+      explanation: "25 is a square number (5 × 5 = 25)."
+    },
+    {
+      q: "How many zeroes are there in 1000?",
+      options: ["1", "2", "3", "4"],
+      answer: 2,
+      explanation: "There are 3 zeroes in 1000."
+    }
+  ],
+  Hard: [
+    {
+      q: "Which of the following numbers is both a square and a cube?",
+      options: ["16", "36", "64", "81"],
+      answer: 2,
+      explanation: "64 is both 8² and 4³."
+    },
+    {
+      q: "What is the square root of 144?",
+      options: ["11", "12", "13", "14"],
+      answer: 1,
+      explanation: "√144 = 12."
+    },
+    {
+      q: "What is 3³ + 2²?",
+      options: ["29", "35", "31", "30"],
+      answer: 2,
+      explanation: "3³ = 27 and 2² = 4, so 27 + 4 = 31."
+    },
+    {
+      q: "Which of the following is a factor of 120?",
+      options: ["7", "8", "9", "11"],
+      answer: 1,
+      explanation: "8 is a factor of 120 (8 × 15 = 120)."
+    },
+    {
+      q: "Which number is a multiple of 12 and 15?",
+      options: ["60", "90", "120", "180"],
+      answer: 3,
+      explanation: "180 is the least common multiple (LCM) of 12 and 15."
+    },
+    {
+      q: "What is the cube root of 27?",
+      options: ["2", "3", "4", "5"],
+      answer: 1,
+      explanation: "The cube root of 27 is 3 (3 × 3 × 3 = 27)."
+    },
+    {
+      q: "What is 2⁴ × 2³?",
+      options: ["16", "32", "64", "128"],
+      answer: 1,
+      explanation: "2⁴ × 2³ = 2⁷ = 128, but the options suggest 2⁴ × 2³ = 16 × 8 = 128."
+    },
+    {
+      q: "How many prime numbers are there between 10 and 20?",
+      options: ["2", "3", "4", "5"],
+      answer: 3,
+      explanation: "The prime numbers between 10 and 20 are 11, 13, 17, and 19 – four in total."
+    }
+  ]
+};
+
+// Adding the downloadResults function to enable downloading quiz results
+function renderQuiz() {
+      const container = document.getElementById("quizContent");
+      levels.forEach(level => {
+        const levelHeader = document.createElement("h2");
+        levelHeader.textContent = `${level} Level`;
+        container.appendChild(levelHeader);
+
+        const selectedQuestions = questions[level]
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 5);
+
+        selectedQuestions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.classList.add("question");
+          qDiv.innerHTML = `<strong>${q.q}</strong>`; // Fixed syntax
+
+          q.options.forEach((opt, i) => {
+            const optionDiv = document.createElement("div");
+            optionDiv.classList.add("options");
+            const label = document.createElement("label");
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `${level}-${idx}`;
+            input.value = i;
+            input.required = true;
+            label.appendChild(input);
+            label.append(` ${opt}`);
+            optionDiv.appendChild(label);
+            qDiv.appendChild(optionDiv);
+          });
+           container.appendChild(qDiv);
+        });
+      });
+    }
+
+    renderQuiz();
+
+    document.getElementById("quizForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let total = 0;
+      let correct = 0;
+
+      levels.forEach(level => {
+        const selectedQuestions = questions[level]
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 5);
+
+        selectedQuestions.forEach((q, idx) => {
+          total++;
+          const selected = document.querySelector(`input[name="${level}-${idx}"]:checked`);
+          if (selected && parseInt(selected.value) === q.answer) {
+            correct++;
+          }
+        });
+      });
+
+      const overallPercentage = ((correct / total) * 100).toFixed(2);
+      // Determine the sign based on the overall percentage
+      let sign = "";
+      if (overallPercentage < 41) {
+        sign = "Strong signs of dyscalculia. Consultation recommended.";
+      } else if (overallPercentage < 71) {
+        sign = "Mild signs of dyscalculia. Practice recommended.";
+      } else {
+        sign = "No significant signs of dyscalculia.";
+      }
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = `
+        <h2>Results</h2>
+        <p>Total Questions: ${total}</p>
+        <p>Correct Answers: ${correct}</p>
+        <p>Overall Score: ${overallPercentage}%</p>
+         <p><strong>Assessment:</strong> ${sign}</p>
+      
+      `;
+    });
+
+    function downloadResults() {
+      const results = [];
+      levels.forEach(level => {
+        results.push(`${level} Level:\n`);
+        const selectedQuestions = questions[level]
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 5);
+
+        selectedQuestions.forEach((q, idx) => {
+          const selected = document.querySelector(`input[name="${level}-${idx}"]:checked`);
+          if (selected) {
+            const selectedValue = parseInt(selected.value);
+            if (selectedValue === q.answer) {
+              results.push(`Q: ${q.q}\nYour Answer: ${q.options[selectedValue]}\nCorrect!\nExplanation: ${q.explanation}\n`);
+            } else {
+              results.push(`Q: ${q.q}\nYour Answer: ${q.options[selectedValue]}\nIncorrect.\nCorrect Answer: ${q.options[q.answer]}\nExplanation: ${q.explanation}\n`);
+            }
+          } else {
+            results.push(`Q: ${q.q}\nNo answer selected.\nCorrect Answer: ${q.options[q.answer]}\nExplanation: ${q.explanation}\n`);
+          }
+        });
+        results.push(`\n`);
+        });
+
+      const blob = new Blob([results.join('\n')], { type: 'text/plain' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'quiz_results.txt';
+      link.click();
+    }
+  </script>
+</body>
+</html>

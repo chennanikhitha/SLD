@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyscalculia Assessments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .container {
+            max-width: 900px;
+            margin-top: 50px;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .card:hover {
+            transform: scale(1.03);
+        }
+        .card img {
+            height: 180px;
+            object-fit: cover;
+        }
+        .card-title {
+            font-weight: bold;
+            color: #d63384;
+            text-align: center;
+        }
+        .go-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: block;
+            margin: auto;
+        }
+        .go-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <div class="container mb-4">
+        <a href="dash.html" class="btn btn-secondary">⬅ Back</a>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="container">
+        <h2 class="text-center mb-4">Dyscalculia Assessments</h2>
+
+        <!-- First Row (Two Cards) -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <img src="nmbr.jpeg" class="card-img-top" alt="Number Sense Test and counting skills">
+                    <div class="card-body">
+                        <h5 class="card-title">Number Sense Test and Counting Skills</h5>
+                        <button class="go-btn" data-bs-toggle="modal" data-bs-target="#gradeModal" data-topic="number-sense">GO</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <img src="arth.jpeg" class="card-img-top" alt="Arithmetic Assessment">
+                    <div class="card-body">
+                        <h5 class="card-title">Arithmetic Assessment</h5>
+                        <button class="go-btn" data-bs-toggle="modal" data-bs-target="#gradeModal" data-topic="arithmetic">GO</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Row (Two Cards) -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <img src="nm_cmp.jpeg" class="card-img-top" alt="Visual-Spatial and Directional skills">
+                    <div class="card-body">
+                        <h5 class="card-title">Visual-Spatial and Directional Skills</h5>
+                        <button class="go-btn" data-bs-toggle="modal" data-bs-target="#gradeModal" data-topic="visual-spatial">GO</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <img src="nm_seq.jpeg" class="card-img-top" alt="Memory Retrieval">
+                    <div class="card-body">
+                        <h5 class="card-title">Memory Retrieval</h5>
+                        <button class="go-btn" data-bs-toggle="modal" data-bs-target="#gradeModal" data-topic="memory-retrieval">GO</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Single Modal for Grade Selection -->
+    <div class="modal fade" id="gradeModal" tabindex="-1" aria-labelledby="gradeModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="gradeModalLabel">Grade Selection</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="gradeLinks" class="list-group">
+                        <!-- Grade links will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('.go-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const topic = this.getAttribute('data-topic');
+                const gradeLinks = document.getElementById('gradeLinks');
+                gradeLinks.innerHTML = ''; // Clear previous links
+
+                // Define grade links for each topic
+                let links = [];
+                if (topic === "number-sense") {
+                    links = [
+                        { grade: "Grades 1–3", href: "(G-1-3)numbersense-countingskills.html" },
+                        { grade: "Grades 4–5", href: "(G-4-5)numbersensecountingskills.html" },
+                        { grade: "Grades 6–7", href: "(G-6-7)numbersensecountingskills.html" }
+                    ];
+                } else if (topic === "arithmetic") {
+                    links = [
+                        { grade: "Grades 1–3", href: "(G-1-3)Arthmetic.html" },
+                        { grade: "Grades 4–5", href: "(G-4-5)Arithmetic.html" },
+                        { grade: "Grades 6–7", href: "(G-6-7)arthimetic.html" }
+                    ];
+                } else if (topic === "visual-spatial") {
+                    links = [
+                        { grade: "Grades 1–3", href: "(G-1-3)Visual-Spatial and Directional Skills.html" },
+                        { grade: "Grades 4–5", href: "(G-4-5)visual-Spatial and diectionskills.html" },
+                        { grade: "Grades 6–7", href: "(G-6-7)visual-spatial and Directional Skils.html" }
+                    ];
+                } else if (topic === "memory-retrieval") {
+                    links = [
+                        { grade: "Grades 1–3", href: "(G-1-3)memory retrival.html" },
+                        { grade: "Grades 4–5", href: "(G-4-5)memory retival.html" },
+                        { grade: "Grades 6–7", href: "(G-6-7)memory retrival.html" }
+                    ];
+                }
+
+                // Dynamically add links to the modal
+                links.forEach(link => {
+                    const a = document.createElement('a');
+                    a.href = link.href;
+                    a.className = 'list-group-item list-group-item-action';
+                    a.textContent = link.grade;
+                    gradeLinks.appendChild(a);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

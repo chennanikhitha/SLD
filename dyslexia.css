@@ -1,0 +1,62 @@
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-image: url("https://media.licdn.com/dms/image/v2/D4D12AQHnU6qlUfRg6g/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1696751614672?e=2147483647&v=beta&t=N3xMvW-FDFl857FI9bnsVtmx666ZhQjsKQmBCyzvTDQ");
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* Understanding Dyslexia Title */
+.understanding-title {
+    font-size: 35px;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Header */
+header {
+    background-image: url("https://media.licdn.com/dms/image/v2/D4D12AQHnU6qlUfRg6g/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1696751614672?e=2147483647&v=beta&t=N3xMvW-FDFl857FI9bnsVtmx666ZhQjsKQmBCyzvTDQ");
+    color: white;
+    padding: 10px;
+    font-size: 24px;
+}
+
+/* Content Section */
+.content {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Headings */
+h1, h2 {
+    color: #222;
+}
+
+/* List Styles */
+ul {
+    text-align: center;
+    list-style-type: square;
+    padding: 10px 20px;
+}
+
+/* Back Link */
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: white;
+    background-color: #004080;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+.back-link:hover {
+    background-color: #002d5a;
+}

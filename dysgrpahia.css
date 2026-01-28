@@ -1,0 +1,43 @@
+/* Dysgraphia Page Styles */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-image: url("https://media.istockphoto.com/id/1819843097/vector/reading-difficulties-dysgraphia-and-dyslexia-flat-vector-illustration-isolated.jpg?s=612x612&w=0&k=20&c=_8dg44ZEw3TLgJDjpAFFZJENqDMeJlfjRDAzOT_Lieg=");
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-image: url("https://media.istockphoto.com/id/1819843097/vector/reading-difficulties-dysgraphia-and-dyslexia-flat-vector-illustration-isolated.jpg?s=612x612&w=0&k=20&c=_8dg44ZEw3TLgJDjpAFFZJENqDMeJlfjRDAzOT_Lieg=");
+    color: white;
+    padding: 20px;
+}
+
+.content {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.content h1, .content h2 {
+    color: #222;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #ff9f43;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.back-link:hover {
+    background: #e68530;
+}

@@ -1,0 +1,70 @@
+<!-- Add this button below the existing assessments -->
+<div class="text-center my-4">
+    <button id="overall-score-btn" class="btn btn-primary btn-lg px-5 py-2">Generate Overall Report</button>
+</div>
+
+<!-- Add a modal to display the overall report -->
+<div class="modal fade" id="overallReportModal" tabindex="-1" aria-labelledby="overallReportModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="overallReportModalLabel">Overall Dyslexia Assessment Report</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="overall-report-content">
+          <!-- The overall report will be dynamically generated here -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("overall-score-btn").addEventListener("click", function () {
+    // Retrieve all assessment results from localStorage
+    const allResults = JSON.parse(localStorage.getItem("dyslexia_assessments")) || {};
+    const reportContent = document.getElementById("overall-report-content");
+
+    // Check if there are any results
+    if (Object.keys(allResults).length === 0) {
+      reportContent.innerHTML = "<p>No assessment results found. Please complete the assessments first.</p>";
+    } else {
+      // Generate the overall report
+      let overallScore = 0;
+      let totalAssessments = 0;
+      let reportHTML = "<ul class='list-group'>";
+
+      for (const [key, result] of Object.entries(allResults)) {
+        totalAssessments++;
+        overallScore += parseFloat(result.percentage || 0);
+        reportHTML += `
+          <li class="list-group-item">
+            <strong>${key.replace("_", " ").toUpperCase()}:</strong>
+            <br>Score: ${result.score || "N/A"} / ${result.total || "N/A"}
+            <br>Percentage: ${result.percentage || "N/A"}%
+            <br>Result: ${result.result || "N/A"}
+          </li>
+        `;
+      }
+
+      const averageScore = (overallScore / totalAssessments).toFixed(2);
+      reportHTML += `
+        </ul>
+        <div class="mt-4">
+          <h5>Overall Score: ${averageScore}%</h5>
+          <p>${averageScore >= 70 ? "✅ Low likelihood of dyslexia." : averageScore >= 50 ? "⚠ Mild signs of dyslexia. Further evaluation recommended." : "❌ Possible signs of dyslexia. Please consult a specialist."}</p>
+        </div>
+      `;
+
+      reportContent.innerHTML = reportHTML;
+    }
+
+    // Show the modal
+    const overallReportModal = new bootstrap.Modal(document.getElementById("overallReportModal"));
+    overallReportModal.show();
+  });
+</script>

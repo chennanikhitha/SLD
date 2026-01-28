@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dyscalculia Assessment - Grades 6 to 8</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* General Styling */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    h1 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 40px;
+      color: #555;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+    }
+
+    /* Question Styling */
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .question:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .question strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .options label {
+      display: block;
+      margin-left: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .options input[type="radio"] {
+      margin-right: 10px;
+    }
+    .back-button {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-bottom: 20px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 16px;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-button:hover {
+      background-color: #0056b3;
+    }
+
+    /* Button Styling */
+    button {
+      padding: 10px 15px;
+      margin: 10px 5px 0 0;
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    /* Results Section Styling */
+    #result {
+      margin-top: 40px;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    #result canvas {
+      display: block;
+      margin: 20px auto;
+      max-width: 400px;
+    }
+
+    /* Explanation Styling */
+    .explanation {
+      color: green;
+      font-style: italic;
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #e6ffe6;
+      border-radius: 5px;
+    }
+
+    .wrong {
+      color: red;
+    }
+
+    .correct {
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <h1>Memory Retrival Assessment - Grades 6 and 7</h1>
+  <a href="dyscalculia_ass.html" class="back-button">⬅ Back to Assessment</a>
+  <form id="quizForm">
+    <div id="quizContent"></div>
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="result">
+    <canvas id="resultChart" width="400" height="400"></canvas>
+    <button onclick="window.print()">🖨 Print Results</button>
+    <button onclick="downloadResults()">📄 Download Results</button>
+  </div>
+
+  <script>
+    const levels = ['Easy', 'Medium', 'Hard'];
+    const memoryRetrieval_6_8 = {
+      Easy : [
+        { q: "What is 6 × 7?", options: ["42", "36", "48", "54"], answer: 0, explanation: "6 × 7 = 42." },
+        { q: "What comes next in the sequence: 5, 10, 15 and ?", options: ["25", "30", "20", "18"], answer: 2, explanation: "The pattern increases by 5, so the next is 20." },
+        { q: "Solve: 12 + 15", options: ["27", "28", "29", "30"], answer: 0, explanation: "12 + 15 = 27." },
+        { q: "What is 9 × 9?", options: ["81", "72", "90", "99"], answer: 0, explanation: "9 × 9 = 81." },
+        { q: "Which number completes the pattern: 4, 8, 12 and ?", options: ["16", "18", "20", "14"], answer: 0, explanation: "Adding 4 each time: next is 16." },
+        { q: "Solve: 100 - 45", options: ["55", "65", "60", "50"], answer: 0, explanation: "100 - 45 = 55." },
+        { q: "What is the product of 5 and 6?", options: ["30", "35", "36", "25"], answer: 0, explanation: "5 × 6 = 30." },
+        { q: "Continue the sequence: 2, 4, 8, 16 and ", options: ["18", "24", "32", "20"], answer: 2, explanation: "Each number doubles: 16 × 2 = 32." }
+      ],
+      Medium : [
+        { q: "What is 13 × 4?", options: ["52", "56", "48", "54"], answer: 0, explanation: "13 × 4 = 52." },
+        { q: "Complete the sequence: 2, 5, 10, 17, and ", options: ["24", "26", "29", "20"], answer: 2, explanation: "Pattern is +3, +5, +7, so next is +9 → 17 + 9 = 26." },
+        { q: "What is the sum of 56 and 37?", options: ["93", "91", "90", "87"], answer: 0, explanation: "56 + 37 = 93." },
+        { q: "What is 7 × 12?", options: ["84", "92", "72", "96"], answer: 0, explanation: "7 × 12 = 84." },
+        { q: "What number fits: 3, 6, 11, 18, and?", options: ["25", "26", "27", "28"], answer: 1, explanation: "Pattern: +3, +5, +7, +9 → 18 + 9 = 27." },
+        { q: "What is the result of 84 ÷ 7?", options: ["12", "13", "11", "10"], answer: 0, explanation: "84 ÷ 7 = 12." },
+        { q: "What is 6 × 15?", options: ["90", "85", "95", "80"], answer: 0, explanation: "6 × 15 = 90." },
+        { q: "Continue the pattern: 1, 4, 9, 16, and", options: ["20", "25", "30", "27"], answer: 1, explanation: "These are square numbers: 1², 2², 3²... next is 5² = 25." }
+      ],
+      Hard : [
+        { q: "What is 17 × 6?", options: ["102", "112", "106", "96"], answer: 0, explanation: "17 × 6 = 102." },
+        { q: "Complete: 4, 9, 16, 25, and ", options: ["36", "30", "32", "34"], answer: 0, explanation: "Perfect squares: next is 6² = 36." },
+        { q: "What is 144 ÷ 12?", options: ["12", "11", "10", "13"], answer: 0, explanation: "144 ÷ 12 = 12." },
+        { q: "Find the missing number: 2, 6, 12, 20, and", options: ["28", "30", "32", "34"], answer: 0, explanation: "Pattern adds +4, +6, +8, so next is +10 → 20 + 10 = 30." },
+        { q: "Solve: 123 + 456", options: ["579", "573", "581", "589"], answer: 0, explanation: "123 + 456 = 579." },
+        { q: "What is 72 ÷ 6?", options: ["12", "13", "11", "14"], answer: 0, explanation: "72 ÷ 6 = 12." },
+        { q: "Continue: 1, 8, 27, 64, and ", options: ["100", "125", "121", "81"], answer: 1, explanation: "Cubes: 1³, 2³, 3³, 4³ → next is 5³ = 125." },
+        { q: "What is 15²?", options: ["225", "215", "230", "245"], answer: 0, explanation: "15² = 225." }
+      ]
+    };
+     function renderQuiz() {
+    const container = document.getElementById("quizContent");
+    levels.forEach(level => {
+      const levelHeader = document.createElement("h2");
+      levelHeader.textContent = `${level} Level`;
+      container.appendChild(levelHeader);
+
+      const selectedQuestions = memoryRetrieval_6_8[level] // Corrected reference to memoryRetrieval_6_8
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+      selectedQuestions.forEach((q, idx) => {
+        const qDiv = document.createElement("div");
+        qDiv.classList.add("question");
+        qDiv.innerHTML = `<strong>${q.q}</strong>`; // Fixed syntax
+
+        q.options.forEach((opt, i) => {
+          const optionDiv = document.createElement("div");
+          optionDiv.classList.add("options");
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `${level}-${idx}`;
+          input.value = i;
+          input.required = true;
+          label.appendChild(input);
+          label.append(` ${opt}`);
+          optionDiv.appendChild(label);
+          qDiv.appendChild(optionDiv);
+        });
+         container.appendChild(qDiv);
+      });
+    });
+  }
+
+  renderQuiz();
+
+  document.getElementById("quizForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let total = 0;
+    let correct = 0;
+
+    levels.forEach(level => {
+      const selectedQuestions = memoryRetrieval_6_8[level] // Corrected reference to memoryRetrieval_6_8
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+      selectedQuestions.forEach((q, idx) => {
+        total++;
+        const selected = document.querySelector(`input[name="${level}-${idx}"]:checked`);
+        if (selected && parseInt(selected.value) === q.answer) {
+          correct++;
+        }
+      });
+    });
+    const overallPercentage = ((correct / total) * 100).toFixed(2);
+    let sign = "";
+    if (overallPercentage < 41) {
+      sign = "Strong signs of dyscalculia. Consultation recommended.";
+    } else if (overallPercentage < 71) {
+      sign = "Mild signs of dyscalculia. Practice recommended.";
+    } else {
+      sign = "No significant signs of dyscalculia.";
+    }
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = `
+      <h2>Results</h2>
+      <p>Total Questions: ${total}</p>
+      <p>Correct Answers: ${correct}</p>
+      <p>Overall Score: ${overallPercentage}%</p>
+      <p><strong>Assessment:</strong> ${sign}</p>
+    `;
+  });
+
+  function downloadResults() {
+    const results = [];
+    levels.forEach(level => {
+      results.push(`${level} Level:\n`);
+      const selectedQuestions = memoryRetrieval_6_8[level] // Corrected reference to memoryRetrieval_6_8
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+      selectedQuestions.forEach((q, idx) => {
+        const selected = document.querySelector(`input[name="${level}-${idx}"]:checked`);
+        if (selected) {
+          const selectedValue = parseInt(selected.value);
+          if (selectedValue === q.answer) {
+            results.push(`Q: ${q.q}\nYour Answer: ${q.options[selectedValue]}\nCorrect!\nExplanation: ${q.explanation}\n`);
+          } else {
+            results.push(`Q: ${q.q}\nYour Answer: ${q.options[selectedValue]}\nIncorrect.\nCorrect Answer: ${q.options[q.answer]}\nExplanation: ${q.explanation}\n`);
+          }
+        } else {
+          results.push(`Q: ${q.q}\nNo answer selected.\nCorrect Answer: ${q.options[q.answer]}\nExplanation: ${q.explanation}\n`);
+        }
+      });
+      results.push(`\n`);
+    });
+
+    const blob = new Blob([results.join('\n')], { type: 'text/plain' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'quiz_results.txt';
+    link.click();
+  }
+</script>
+</body>
+</html>

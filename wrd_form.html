@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Word Formation Test</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    h2 {
+      color: #004080;
+    }
+
+    input[type="text"] {
+      padding: 0.5rem;
+      width: 60%;
+      font-size: 1rem;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      margin: 0.5rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #007bff;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .grade-btn.active {
+      background-color: #28a745;
+    }
+
+    #score-section {
+      margin-top: 2rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    canvas {
+      margin-top: 1rem;
+      max-width: 300px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #feedback {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    #timer {
+      font-weight: bold;
+      color: #d9534f;
+      margin-top: 1rem;
+    }
+
+    .question-line {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speak-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: 8px;
+      font-size: 1.2rem;
+      color: #007bff;
+    }
+
+    .speak-btn:hover {
+      color: #0056b3;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h2>Word Formation Test</h2>
+
+    <div>
+      <button class="grade-btn" onclick="startGrade('grade1', this)">Grade 1–3</button>
+      <button class="grade-btn" onclick="startGrade('grade2', this)">Grade 4–5</button>
+      <button class="grade-btn" onclick="startGrade('grade3', this)">Grade 6–7</button>
+    </div>
+
+    <div class="question-line">
+      <span id="question-text"></span>
+      <button class="speak-btn" onclick="speakQuestion()" title="Read question aloud">🔊</button>
+    </div>
+
+    <input type="text" id="answer-input" placeholder="Type your answer here" class="hidden">
+    <button id="submit-btn" class="hidden">Submit</button>
+    <p id="feedback"></p>
+    <p id="timer"></p>
+
+    <div id="score-section" class="hidden">
+      <h3>Your Score:</h3>
+      <p id="score-output"></p>
+      <canvas id="resultChart" width="200" height="200"></canvas>
+      <br>
+      <button onclick="location.reload()">Back to Home</button>
+      <button onclick="downloadPDF()" style="margin-top: 1rem;">Download PDF</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+  <script>
+    const questionsByGrade = {
+      grade1: [
+        { question: "Unscramble: pale", answers: ["leap", "peal", "plea"] },
+        { question: "Unscramble: trac", answers: ["cart"] },
+        { question: "Form a word using: cat", answers: ["cat", "act"] },
+        { question: "Fill in the missing letter: c_t", answers: ["a", "u", "o"] },
+        { question: "Give a rhyming word for: cat", answers: ["bat", "hat", "mat", "sat", "rat"] },
+        { question: "Unscramble: arw", answers: ["raw", "war"] },
+        { question: "Fill in the missing letter: d_g", answers: ["o", "i", "u"] },
+        { question: "Give a rhyming word for: hat", answers: ["cat", "rat", "bat","mat"] }
+      ],
+      grade2: [
+        { question: "Unscramble: drow", answers: ["word"] },
+        { question: "Form a word using: tspo", answers: ["stop", "post", "pots", "tops", "spot", "opts"] },
+        { question: "Fill in the missing letter: _ook", answers: ["b", "c", "t", "l", "n"] },
+        { question: "Give a rhyming word for: dog", answers: ["log", "frog", "bog", "fog"] },
+        { question: "Unscramble: etno", answers: ["note", "tone"] },
+        { question: "Fill in the missing letter: ru_", answers: ["n", "b", "g"] },
+        { question: "Unscramble: arhe", answers: ["hear", "hare"] },
+        { question: "Give a rhyming word for: bell", answers: ["sell", "well", "tell"] }
+      ],
+      grade3: [
+        { question: "Unscramble: risahc", answers: ["chairs"] },
+        { question: "Form a word using: ate", answers: ["eat", "tea", "ate"] },
+        { question: "Fill in the missing letter: sh__p", answers: ["ee", "ip", "op"] },
+        { question: "Give a rhyming word for: tree", answers: ["bee", "free", "see"] },
+        { question: "Unscramble: gniht", answers: ["thing", "night"] },
+        { question: "Unscramble: owhes", answers: ["whose", "howes"] },
+        { question: "Fill in the missing letter: kn_", answers: ["ife", "ock", "eed"] },
+        { question: "Give a rhyming word for: sky", answers: ["high", "my", "fly", "dry"] }
+      ]
+    };
+
+    let currentGrade = "";
+    let currentQuestion = 0;
+    let score = 0;
+    let timerInterval;
+    const timePerQuestion = 20;
+
+    const questionText = document.getElementById("question-text");
+    const input = document.getElementById("answer-input");
+    const submitBtn = document.getElementById("submit-btn");
+    const feedback = document.getElementById("feedback");
+    const scoreSection = document.getElementById("score-section");
+    const scoreOutput = document.getElementById("score-output");
+    const canvas = document.getElementById("resultChart");
+    const timerDisplay = document.getElementById("timer");
+    let resultChart;
+
+    function startGrade(gradeKey, button) {
+      document.querySelectorAll(".grade-btn").forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      currentGrade = gradeKey;
+      currentQuestion = 0;
+      score = 0;
+      input.classList.remove("hidden");
+      submitBtn.classList.remove("hidden");
+      scoreSection.classList.add("hidden");
+      if (resultChart) {
+        resultChart.destroy();
+      }
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      clearInterval(timerInterval);
+      feedback.textContent = "";
+      input.value = "";
+
+      const currentQ = questionsByGrade[currentGrade][currentQuestion];
+      questionText.textContent = currentQ.question;
+
+      startTimer();
+    }
+
+    function speakQuestion() {
+      const question = questionsByGrade[currentGrade][currentQuestion].question;
+      const utterance = new SpeechSynthesisUtterance(question);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.9;
+      utterance.pitch = 1.1;
+      speechSynthesis.speak(utterance);
+    }
+
+    function startTimer() {
+      let timeLeft = timePerQuestion;
+      timerDisplay.textContent = `⏱ Time left: ${timeLeft}s`;
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = `⏱ Time left: ${timeLeft}s`;
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          const correctAnswer = questionsByGrade[currentGrade][currentQuestion].answers[0];
+          feedback.textContent = `⏰ Time's up! Correct answer: ${correctAnswer}`;
+          setTimeout(nextQuestion, 2000);
+        }
+      }, 1000);
+    }
+
+    function checkAnswer() {
+      clearInterval(timerInterval);
+      const userInput = input.value.trim().toLowerCase();
+      const currentQ = questionsByGrade[currentGrade][currentQuestion];
+      const correct = currentQ.answers.includes(userInput);
+
+      if (correct) {
+        feedback.textContent = "✅ Correct!";
+        score++;
+      } else {
+        feedback.textContent = `❌ Incorrect. Correct answer: ${currentQ.answers[0]}`;
+      }
+
+      setTimeout(nextQuestion, 2000);
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < questionsByGrade[currentGrade].length) {
+        loadQuestion();
+      } else {
+        showScore();
+      }
+    }
+
+    function showScore() {
+      input.classList.add("hidden");
+      submitBtn.classList.add("hidden");
+      timerDisplay.textContent = "";
+      scoreSection.classList.remove("hidden");
+
+      const total = questionsByGrade[currentGrade].length;
+      const percent = Math.round((score / total) * 100);
+
+      scoreOutput.textContent = `Score: ${score} / ${total}`;
+
+      const ctx = canvas.getContext('2d');
+      resultChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Correct', 'Incorrect'],
+          datasets: [{
+            label: 'Results',
+            data: [score, total - score],
+            backgroundColor: ['#4caf50', '#f44336'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+          },
+          animation: {
+            duration: 1000,
+            easing: 'easeInOutQuad',
+          },
+        }
+      });
+    }
+
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      // Add title
+      doc.setFontSize(18);
+      doc.text("Word Formation Test Results", 10, 10);
+
+      // Add score details
+      doc.setFontSize(14);
+      doc.text(`Grade: ${currentGrade}`, 10, 20);
+      doc.text(`Score: ${score} / ${questionsByGrade[currentGrade].length}`, 10, 30);
+      const percent = Math.round((score / questionsByGrade[currentGrade].length) * 100);
+      doc.text(`Percentage: ${percent}%`, 10, 40);
+
+      // Add question details
+      let yPosition = 50;
+      questionsByGrade[currentGrade].forEach((q, index) => {
+        doc.text(`${index + 1}. ${q.question}`, 10, yPosition);
+        yPosition += 10;
+        doc.text(`   Correct Answers: ${q.answers.join(", ")}`, 10, yPosition);
+        yPosition += 10;
+
+        // Add a new page if content exceeds the page height
+        if (yPosition > 270) {
+          doc.addPage();
+          yPosition = 10;
+        }
+      });
+
+      // Save the PDF
+      doc.save("Word_Formation_Test_Results.pdf");
+    }
+
+    submitBtn.addEventListener("click", checkAnswer);
+  </script>
+</body>
+</html>

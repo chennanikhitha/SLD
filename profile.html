@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCmydKOCvGC40CHlvlGxjc5OMFn83SWACo",
+      authDomain: "login-example-2cece.firebaseapp.com",
+      projectId: "login-example-2cece",
+      storageBucket: "login-example-2cece.appspot.com",
+      messagingSenderId: "791939189463",
+      appId: "1:791939189463:web:824292e832314527d5be92"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f8;
+    }
+
+    .profile-header {
+      background: linear-gradient(135deg, #4b6cb7, #182848);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .profile-card {
+      max-width: 600px;
+      background: white;
+      margin: -50px auto 30px;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #ddd;
+      margin: 0 auto 20px;
+    }
+
+    .user-info {
+      text-align: center;
+    }
+
+    .user-info h2 {
+      margin: 10px 0 5px;
+    }
+
+    .user-info p {
+      color: #666;
+    }
+
+    .info-section {
+      margin-top: 30px;
+    }
+
+    .info-section h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .info-section p {
+      margin: 5px 0;
+      color: #444;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      background: #4b6cb7;
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #3a56a0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-header">
+    <h1>User Profile</h1>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-pic"></div>
+    <div class="user-info">
+      <h2 id="profileName">Loading...</h2>
+      <p id="profileEmail">Fetching email...</p>
+    </div>
+
+    <div class="info-section">
+      <h3>Account Information</h3>
+      <p><strong>UID:</strong> <span id="userUID"></span></p>
+    </div>
+
+    <div class="user-info">
+      <a href="dash.html" class="back-btn">← Back to Dashboard</a>
+    </div>
+  </div>
+
+  <script>
+    firebase.auth().onAuthStateChanged(async (user) => {
+      if (user) {
+        // Set email and UID
+        document.getElementById('profileEmail').innerText = user.email;
+        document.getElementById('userUID').innerText = user.uid;
+  
+        // Fetch user's name from Firestore
+        try {
+          const userDoc = await firebase.firestore().collection('users').doc(user.uid).get();
+          if (userDoc.exists) {
+            const userData = userDoc.data();
+            document.getElementById('profileName').innerText = userData.fullname || 'No Name';
+          } else {
+            document.getElementById('profileName').innerText = 'No Name';
+          }
+        } catch (error) {
+          console.error("Error fetching user data:", error);
+          document.getElementById('profileName').innerText = 'No Name';
+        }
+      } else {
+        window.location.href = 'lgn.html'; // Redirect if not logged in
+      }
+    });
+  </script>
+  
+  
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Number Comparison Test - Dyscalculia</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #fdf6e3;
+    }
+    h1 {
+      text-align: center;
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      background-color: #fff8dc;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px #ccc;
+    }
+    .options label {
+      display: block;
+      margin-left: 20px;
+    }
+    #results {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #e6ffe6;
+      border-radius: 10px;
+      display: none;
+    }
+    canvas {
+      max-width: 400px;
+      margin-top: 20px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      background-color: #0077cc;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    a button {
+      background-color: #ccc;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html">
+    <button type="button">🔙 Back</button>
+  </a>
+
+  <h1>🍎🐘 Number Comparison Test 🐶🌳</h1>
+
+  <form id="quizForm">
+
+    <!-- 10 Questions -->
+    <div class="question" data-answer="b">
+      <strong>1. Which has more?</strong><br> 🐘🐘🐘 or 🐘🐘
+      <div class="options">
+        <label><input type="radio" name="q1" value="a"> 🐘🐘</label>
+        <label><input type="radio" name="q1" value="b"> 🐘🐘🐘</label>
+      </div>
+    </div>
+
+    <div class="question" data-answer="a">
+      <strong>2. Which is greater?</strong><br> 🍎🍎🍎🍎 or 🍌🍌🍌
+      <div class="options">
+        <label><input type="radio" name="q2" value="a"> 🍎🍎🍎🍎</label>
+        <label><input type="radio" name="q2" value="b"> 🍌🍌🍌</label>
+      </div>
+    </div>
+
+    <div class="question" data-answer="a">
+      <strong>3. Which number is smaller?</strong><br> 🌳🌳🌳🌳🌳 or 🌳🌳🌳🌳🌳🌳🌳
+      <div class="options">
+        <label><input type="radio" name="q3" value="a"> 🌳🌳🌳🌳🌳</label>
+        <label><input type="radio" name="q3" value="b"> 🌳🌳🌳🌳🌳🌳🌳</label>
+      </div>
+    </div>
+
+    <div class="question" data-answer="a">
+      <strong>4. Which symbol group has more?</strong><br> ⭐⭐⭐⭐ or ❤❤❤
+      <div class="options">
+        <label><input type="radio" name="q4" value="a"> ⭐⭐⭐⭐</label>
+        <label><input type="radio" name="q4" value="b"> ❤❤❤</label>
+      </div>
+    </div>
+
+    <div class="question" data-answer="a">
+      <strong>5. Which animal group has fewer?</strong><br> 🐶🐶🐶 or 🐱🐱🐱🐱
+      <div class="options">
+        <label><input type="radio" name="q5" value="a"> 🐶🐶🐶</label>
+        <label><input type="radio" name="q5" value="b"> 🐱🐱🐱🐱</label>
+      </div>
+    </div>
+
+    <div class="question" data-answer="a">
+      <strong>6. Which group shows a greater number?</strong><br> 🍇🍇🍇🍇🍇 vs 🍊🍊🍊
+      <div class="options">
+        <label><input type="radio" name="q6" value="a"> 🍇🍇🍇🍇🍇</label>
+        <label><input type="radio" name="q6" value="b"> 🍊🍊🍊</label>
+      </div>
+    </div>
+
+    <div class="question" data-answer="b">
+      <strong>7. Which set has fewer items?</strong><br> 🔷🔷🔷🔷🔷🔷 vs 🔶🔶🔶🔶
+      <div class="options">
+        <label><input type="radio" name="q7" value="a"> 🔷🔷🔷🔷🔷🔷</label>
+        <label><input type="radio" name="q7" value="b"> 🔶🔶🔶🔶</label>
+      </div>
+    </div>
+
+    <div class="question" data-answer="a">
+      <strong>8. Who has more?</strong><br> 👧 has 🐟🐟🐟🐟, 👦 has 🐟🐟🐟
+      <div class="options">
+        <label><input type="radio" name="q8" value="a"> 👧</label>
+        <label><input type="radio" name="q8" value="b"> 👦</label>
+      </div>
+    </div>
+
+    <div class="question" data-answer="a">
+      <strong>9. Which fruit basket is heavier?</strong><br> 🍍🍍🍍🍍🍍 vs 🍓🍓🍓
+      <div class="options">
+        <label><input type="radio" name="q9" value="a"> 🍍🍍🍍🍍🍍</label>
+        <label><input type="radio" name="q9" value="b"> 🍓🍓🍓</label>
+      </div>
+    </div>
+
+    <div class="question" data-answer="a">
+      <strong>10. Which tree is taller (more leaves)?</strong><br> 🍃🍃🍃🍃🍃🍃 vs 🍃🍃🍃
+      <div class="options">
+        <label><input type="radio" name="q10" value="a"> 🍃🍃🍃🍃🍃🍃</label>
+        <label><input type="radio" name="q10" value="b"> 🍃🍃🍃</label>
+      </div>
+    </div>
+
+    <button type="button" onclick="checkAnswers()">Submit</button>
+  </form>
+
+  <div id="results">
+    <h3>Your Score: <span id="score"></span>/10</h3>
+    <canvas id="scoreChart"></canvas>
+  </div>
+
+  <script>
+    window.onload = () => {
+      for (let i = 1; i <= 10; i++) {
+        const saved = localStorage.getItem("q" + i);
+        if (saved) {
+          const radio = document.querySelector(input[name="q${i}"][value="${saved}"]);
+          if (radio) radio.checked = true;
+        }
+      }
+    };
+
+    function checkAnswers() {
+      let score = 0;
+      const questions = document.querySelectorAll('.question');
+      let allAnswered = true;
+
+      questions.forEach((q, i) => {
+        const qNum = i + 1;
+        const selected = document.querySelector(input[name="q${qNum}"]:checked);
+        const correct = q.dataset.answer;
+
+        if (!selected) {
+          allAnswered = false;
+        } else {
+          localStorage.setItem("q" + qNum, selected.value);
+          if (selected.value === correct) {
+            score++;
+          }
+        }
+      });
+
+      if (!allAnswered) {
+        alert("🚨 Please answer all questions before submitting!");
+        return;
+      }
+
+      document.getElementById('score').textContent = score;
+      document.getElementById('results').style.display = 'block';
+
+      const ctx = document.getElementById('scoreChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: ['Correct', 'Wrong'],
+          datasets: [{
+            data: [score, 10 - score],
+            backgroundColor: ['#4caf50', '#f44336']
+          }]
+        }
+      });
+    }
+  </script>
+</body>
+</html>

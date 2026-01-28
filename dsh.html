@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyslexia Web</title>
+    <link rel="stylesheet" href="dsh.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script>
+      // Your Firebase configuration here
+      const firebaseConfig = {
+        apiKey: "AIzaSyCmydKOCvGC40CHlvlGxjc5OMFn83SWACo",
+        authDomain: "login-example-2cece.firebaseapp.com",
+        projectId: "login-example-2cece",
+        storageBucket: "login-example-2cece.appspot.com",
+        messagingSenderId: "791939189463",
+        appId: "1:791939189463:web:824292e832314527d5be92"
+      };
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore(); // Or const rtdb = firebase.database();
+    </script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">Specific Learning Disorders</div>
+            <nav>
+                <ul>
+                    <li><a href="overview.html">Overview</a></li>
+                    <li><a href="tests.html">Tests</a></li>
+
+                    <li><a href="resources.html">Resources</a></li>
+
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header>
+                <div class="welcome">
+                    <h1>Welcome Back</h1>
+                    <p class="sub-heading">Heading test.heading to Dyslexia assessment</p>
+                </div>
+                <a href="dash.html" class="start-test-button">Start Test</a>
+            </header>
+            <div class="overview-cards">
+                <div class="card">
+                    <div class="card-title">Tests Taken</div>
+                    <div class="card-value"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Signs Identified</div>
+                    <div class="card-value"></div>
+                </div>
+                <div class="card past-results">
+                    <div class="card-title">Past Results</div>
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 30%;"></div>
+                        <div class="bar" style="height: 70%;"></div>
+                        <div class="bar" style="height: 50%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="take-test-button" onclick="window.location.href='dash.html';">Take a Test</button>
+            </div>
+            <div class="resources-section">
+                <div class="resources-card small-card">
+  <div class="resources-title">Resources</div>
+  <p class="resources-description">Articles and guides on specific learning disorders</p>
+  <a href="https://www.google.com/search?q=resources+on+specific+learning+disorders" target="_blank" class="view-more">
+    Resources <span class="arrow">&gt;</span>
+  </a>
+</div>
+                <div class="resources-card large-card">
+  <div class="resources-title">Resources</div>
+  <p class="resources-description">Articles and guides on specific learning disorders</p>
+  <a href="https://www.google.com/search?q=Specific+Learning+Disorders" target="_blank">
+    <button class="view-button">View</button>
+  </a>
+</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

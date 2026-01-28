@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Page</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: url('https://files.oaiusercontent.com/file-8Ar9wG7kB29GpqCndAVjtg?se=2025-03-22T05%3A13%3A04Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3D9edaa2fe-0d13-4eb6-b52c-993c000753e1.webp&sig=lTIe0XtbfYjZ9Amtz3mFscvzX8SMa/NAs0fSl9EOekw%3D') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-container {
+      max-width: 500px;
+      width: 100%;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .form-control:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <h3 class="text-center mb-4">Login</h3>
+  <form>
+    <div class="mb-3">
+      <label for="role" class="form-label">Select Role</label>
+      <select class="form-select" id="role" required>
+        <option value="" selected disabled>Choose your role</option>
+        <option value="teacher">Teacher</option>
+        <option value="parent">Parent</option>
+        <option value="child">Child</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email Address</label>
+      <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+    </div>
+    <div class="d-grid">
+      <button type="submit" class="btn btn-primary">Login</button>
+    </div>
+  </form>
+  <div class="text-center mt-3">
+    <a href="#" data-bs-toggle="modal" data-bs-target="#forgotModal">Forgot password?</a>
+  </div>
+  <div class="text-center mt-2">
+    <p>Don't have an account? <a href="register.html" class="btn btn-outline-primary btn-sm">Register</a></p>
+  </div>
+</div>
+
+<!-- Modal for Forgot Password -->
+<div class="modal fade" id="forgotModal" tabindex="-1" aria-labelledby="forgotModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="forgotModalLabel">Reset Password</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <label for="forgotEmail" class="form-label">Enter your email address</label>
+        <input type="email" class="form-control" id="forgotEmail" placeholder="you@example.com" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="resetPassword()">Send Reset Link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.2/firebase-app.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.7.2/firebase-auth.js";
+
+  // Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyCmydKOCvGC40CHlvlGxjc5OMFn83SWACo",
+    authDomain: "login-example-2cece.firebaseapp.com",
+    projectId: "login-example-2cece",
+    storageBucket: "login-example-2cece.appspot.com",
+    messagingSenderId: "791939189463",
+    appId: "1:791939189463:web:824292e832314527d5be92"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // Handle login form submission
+  document.querySelector("form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    signInWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        alert("Login Successful!");
+        window.location.href = "dsh.html"; // Redirect to dashboard
+      })
+      .catch((error) => {
+        alert("Error: " + error.message);
+      });
+  });
+
+  // Handle forgot password reset
+  window.resetPassword = function () {
+    const forgotEmail = document.getElementById("forgotEmail").value.trim();
+
+    if (!forgotEmail) {
+      alert("Please enter your email.");
+      return;
+    }
+
+    sendPasswordResetEmail(auth, forgotEmail)
+      .then(() => {
+        alert("📩 Reset link sent! Please check your inbox.");
+        document.getElementById("forgotEmail").value = "";
+        const modal = bootstrap.Modal.getInstance(document.getElementById("forgotModal"));
+        modal.hide();
+      })
+      .catch((error) => {
+        alert("❌ Error: " + error.message);
+      });
+  };
+
+  // Optional: Auto-detect logged-in user
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      console.log("User is already logged in:", user.email);
+    }
+  });
+</script>
+
+</body>
+</html>

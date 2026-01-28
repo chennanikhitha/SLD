@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Disorder Assessment"></title>
+    <link rel="stylesheet" href="fam.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <h2>Self Assessment for Dyslexia</h2>
+    <form id="assessmentForm">
+        <table>
+                <tr>
+                    <th>Questions</th>
+                    <th>Yes</th>
+                    <th>No</th>
+                    <th>Sometimes</th>
+                </tr>
+                
+            <tr>
+            <td>Do you often mix up letters or numbers when reading, such as confusing "b" with "d" or "6" with "9"?</td>
+            <td><input type="radio" name="sa_q1" value="yes"></td>
+            <td><input type="radio" name="sa_q1" value="no"></td>
+            <td><input type="radio" name="sa_q1" value="sometimes"></td>
+            </tr>
+
+            <tr>
+            <td>Do you find it difficult to read words that others seem to read easily, especially longer or unfamiliar words?</td>
+            <td><input type="radio" name="sa_q2" value="yes"></td>
+            <td><input type="radio" name="sa_q2" value="no"> </td>
+            <td><input type="radio" name="sa_q2" value="sometimes"></td>
+            </tr>
+
+            <tr>
+            <td>When reading aloud, do you frequently skip words or add extra words by mistake?</td>
+            <td><input type="radio" name="sa_q3" value="yes"></td>
+            <td><input type="radio" name="sa_q3" value="no"></td>
+            <td><input type="radio" name="sa_q3" value="sometimes"></td>
+            </tr>
+
+            <tr>
+            <td>Do you have to reread sentences multiple times to understand what they say?</td>
+            <td><input type="radio" name="sa_q4" value="yes"></td>
+            <td><input type="radio" name="sa_q4" value="no"> </td>
+            <td><input type="radio" name="sa_q4" value="sometimes"> </td>
+            </tr>
+
+            <tr>
+            <td>Do you often get distracted while reading and have trouble focusing on the text?</td>
+            <td><input type="radio" name="sa_q5" value="yes"></td>
+            <td><input type="radio" name="sa_q5" value="no"></td>
+            <td><input type="radio" name="sa_q5" value="sometimes"> </td>
+            </tr>
+
+            <tr>
+            <td>Do you often have difficulty spelling words correctly, even if you have seen them many times?</td>
+            <td><input type="radio" name="sa_q6" value="yes"></td>
+            <td><input type="radio" name="sa_q6" value="no"></td>
+            <td><input type="radio" name="sa_q6" value="sometimes"></td>
+            </tr>
+
+            <tr>
+            <td>When writing, do you frequently make spelling errors or write words incorrectly (e.g., writing "flite" instead of "flight")?</td>
+            <td><input type="radio" name="sa_q7" value="yes"></td>
+            <td><input type="radio" name="sa_q7" value="no"></td>
+            <td><input type="radio" name="sa_q7" value="sometimes"></td>
+            </tr>
+
+            <tr>
+            <td>Do you struggle to organize your thoughts when writing or have difficulty getting your ideas down on paper?</td>
+            <td><input type="radio" name="sa_q8" value="yes"></td>
+            <td><input type="radio" name="sa_q8" value="no"></td>
+            <td><input type="radio" name="sa_q8" value="sometimes"></td>
+            </tr>
+
+        <tr>
+            <td>Do you often forget steps in a process or have trouble remembering important details?</td>
+            <td><input type="radio" name="sa_q9" value="yes"></td>
+            <td><input type="radio" name="sa_q9" value="no"></td>
+            <td><input type="radio" name="sa_q9" value="sometimes"></td>
+            </tr>
+
+            <tr>
+            <td>Do you often confuse directions or have trouble following a sequence of events?</td>
+            <td><input type="radio" name="sa_q10" value="yes"></td>
+            <td><input type="radio" name="sa_q10" value="no"></td>
+            <td><input type="radio" name="sa_q10" value="sometimes"></td>
+            </tr>
+
+            <tr>
+            <td>Do you mix up the order of letters, words, or numbers when writing or speaking?</td>
+            <td><input type="radio" name="sa_q11" value="yes"></td>
+            <td><input type="radio" name="sa_q11" value="no"></td>
+            <td><input type="radio" name="sa_q11" value="sometimes"></td>
+            </tr>
+
+            <tr>
+            <td>Do you feel anxious, frustrated, or upset when reading or writing?</td>
+            <td><input type="radio" name="sa_q12" value="yes"></td>
+            <td><input type="radio" name="sa_q12" value="no"></td>
+            <td><input type="radio" name="sa_q12" value="sometimes"></td>
+            </tr>
+
+            <tr>
+            <td>Do you feel discouraged or avoid tasks that involve reading or writing?</td>
+            <td><input type="radio" name="sa_q13" value="yes"></td>
+            <td><input type="radio" name="sa_q13" value="no"> </td>
+            <td><input type="radio" name="sa_q13" value="sometimes"> </td>
+            </tr>
+
+            <tr>
+            <td>Do you often feel that others don't understand your struggles with reading or writing?</td>
+            <td><input type="radio" name="sa_q14" value="yes"></td>
+            <td><input type="radio" name="sa_q14" value="no"></td>
+            <td><input type="radio" name="sa_q14" value="sometimes"></td>
+            </tr>
+            </table>
+            <button type="submit">Submit Assessment</button>
+        </form>
+        <div id="results-container" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc; display: none;">
+            <h2>Assessment Results</h2>
+            <p><strong>Self Report:</strong> <span id="self-report"></span></p>
+        </div>
+        <button id="download-pdf-btn" style="padding: 6px 16px; font-size: 14px; border-radius: 5px; background-color: #121213; color: white; border: 1px solid #ccc; cursor: pointer; width: auto; display: inline-block; margin: 20px auto; text-align: center;">📄 Download PDF</button>
+        <button onclick="window.location.href='Dyslexia.html'" style="padding: 6px 16px; font-size: 14px; border-radius: 5px; background-color: #141313; border: 1px solid #ccc; cursor: pointer; width: auto; display: inline-block; margin: 20px auto; text-align: center;">← Back</button>
+    </div>
+    <script type="module">
+        // Import Firebase
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-auth.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-app.js";
+        import { getFirestore, collection, addDoc ,doc, getDoc, setDoc} from "https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore.js";
+    
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCmydKOCvGC40CHlvlGxjc5OMFn83SWACo",
+            authDomain: "login-example-2cece.firebaseapp.com",
+            projectId: "login-example-2cece",
+            storageBucket: "login-example-2cece.appspot.com",
+            messagingSenderId: "791939189463",
+            appId: "1:791939189463:web:824292e832314527d5be92"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        function validateForm() {
+            let allAnswered = true;
+            let questions = document.querySelectorAll('input[type="radio"]');
+            let groupedQuestions = {};
+
+            questions.forEach(q => {
+                if (!groupedQuestions[q.name]) {
+                    groupedQuestions[q.name] = false;
+                }
+                if (q.checked) {
+                    groupedQuestions[q.name] = true;
+                }
+            });
+
+            for (let key in groupedQuestions) {
+                if (!groupedQuestions[key]) {
+                    allAnswered = false;
+                    break;
+                }
+            }
+
+            return allAnswered;
+        } 
+        document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("assessmentForm").addEventListener("submit", async function(event) {
+        event.preventDefault(); // Prevent page refresh
+
+        if (!validateForm()) {
+            alert("Please answer all questions before submitting.");
+            return;
+        }
+        let selfScore = 0;
+        let selfResponses = {};
+        let selfQuestions = document.querySelectorAll('input[name^="sa_q"]:checked');
+            selfQuestions.forEach(q => {
+                selfResponses[q.name] = q.value;
+                if (q.value === "yes") {
+                    selfScore += 2;
+                } else if (q.value === "sometimes") {
+                    selfScore += 1;
+                }
+            });
+            let selfReport = "";
+    if (selfScore >= 20) {
+        selfReport = "Significant dyslexia symptoms observed. Consult a professional.";
+    } else if (selfScore >= 10) {
+        selfReport = "Mild signs of dyslexia. Consider further evaluation.";
+    } else {
+        selfReport = "No significant dyslexia symptoms observed.";
+    }
+        // Display results on the page
+        document.getElementById("self-report").textContent = selfReport;
+        document.getElementById("results-container").style.display = "block"; // Show results
+    const assessmentResults = {
+                selfScore,
+                selfReport,
+                selfResponses,
+                timestamp: new Date().toISOString(),
+            };
+
+            // Store in localStorage
+            const allResults = JSON.parse(localStorage.getItem("dyslexia_assessments")) || {};
+            allResults["self_assessment"] = assessmentResults;
+            localStorage.setItem("dyslexia_assessments", JSON.stringify(allResults));
+        // Get authenticated user
+        const user = auth.currentUser;
+        if (!user) {
+            alert("User not logged in! Please log in first.");
+            return;
+        }
+
+        try {
+            // Reference to user document
+            const userRef = doc(db, "users", user.uid);
+            let userData;
+
+            // Check if user already exists in Firestore
+            const userSnap = await getDoc(userRef);
+
+            if (userSnap.exists()) {
+                userData = userSnap.data();
+            } else {
+                // If the user is new, save their details first
+                userData = {
+                    email: user.email,
+                    fullname: user.displayName || "Unknown User",
+                    role: "user", // Set default role
+                    createdAt: new Date()
+                };
+                await setDoc(userRef, userData);
+            }
+
+            // Save assessment results in a separate collection
+            await addDoc(collection(db, "dyslexia_self_assessment"), {
+                userId: user.uid,
+                email: userData.email,
+                fullname: userData.fullname,
+                role: userData.role,
+                timestamp: new Date(),
+                selfReport: selfReport,
+                selfScore,
+                selfResponses
+            });
+
+            alert("Assessment results saved successfully!");
+            // Show download button
+            // Show the download button after successful save
+document.getElementById("download-pdf-btn").style.display = "inline-block";
+
+// Add download functionality
+document.getElementById("download-pdf-btn").addEventListener("click", () => {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const lineSpacing = 10;
+    let y = 10;
+
+    doc.setFontSize(16);
+    doc.text("Dyslexia Self-Assessment Report", 10, y);
+    y += lineSpacing;
+
+    doc.setFontSize(12);
+    doc.text(`Full Name: ${userData.fullname}`, 10, y); y += lineSpacing;
+    doc.text(`Email: ${userData.email}`, 10, y); y += lineSpacing;
+    doc.text(`Role: ${userData.role}`, 10, y); y += lineSpacing;
+    doc.text(`Date: ${new Date().toLocaleString()}`, 10, y); y += lineSpacing;
+    doc.text(`Score: ${selfScore}`, 10, y); y += lineSpacing;
+    doc.text(`Report Summary: ${selfReport}`, 10, y); y += lineSpacing * 2;
+
+    doc.setFontSize(14);
+    doc.text("Question Responses:", 10, y);
+    y += lineSpacing;
+
+    doc.setFontSize(12);
+    Object.entries(selfResponses).forEach(([question, response], index) => {
+        const questionNumber = question.split("_")[1];
+        doc.text(`Q${questionNumber}: ${response}`, 10, y);
+        y += lineSpacing;
+
+        if (y > 270) {
+            doc.addPage();
+            y = 10;
+        }
+    });
+
+    doc.save("Dyslexia_Self_Assessment_Report.pdf");
+});
+
+        } catch (error) {
+            console.error("Error saving assessment results:", error);
+            alert("An error occurred while saving results. Please try again.");
+        }
+    });
+});
+</script>
+</body>
+</html>

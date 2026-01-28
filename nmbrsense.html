@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Number Sense Test</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* General Body Styling */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f8ff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    h2 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 30px;
+    }
+
+    /* Question Container Styling */
+    .question {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .question:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .question h4 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .options label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+
+    .options input {
+      margin-right: 10px;
+    }
+
+    /* Submit Button Styling */
+    #submitBtn {
+      display: block;
+      margin: 30px auto;
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #submitBtn:hover {
+      background: #0056b3;
+    }
+
+    /* Results Section Styling */
+    #results {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    #score {
+      font-size: 24px;
+      font-weight: bold;
+      color: #28a745;
+    }
+
+    canvas {
+      max-width: 400px;
+      margin: 20px auto;
+    }
+
+    /* Explanation Styling */
+    .explanation {
+      font-style: italic;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      background: #f8f9fa;
+    }
+
+    .explanation.green {
+      color: #28a745;
+    }
+
+    .explanation.red {
+      color: #dc3545;
+    }
+
+    /* Back Button Styling */
+    .back-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background: #6c757d;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: #5a6268;
+    }
+  </style>
+</head>
+<body>
+  <h2>🧠 Number Sense Test </h2>
+  <form id="quizForm">
+    <div id="questions"></div>
+    <button type="button" id="submitBtn">Submit</button>
+  </form>
+
+  <div id="results">
+    <h3 id="score"></h3>
+    <canvas id="scoreChart"></canvas>
+  </div>
+
+  <!-- Back Button -->
+  <button class="back-btn" onclick="goBack()">Back</button>
+
+  <script>
+    const questions = [
+      {
+        q: "🐱 How many cats are there? 🐱🐱🐱",
+        options: ["2", "3", "4", "5"],
+        answer: "3",
+        explanation: "There are 3 cats shown (🐱🐱🐱)."
+      },
+      {
+        q: "🍎 Which group has more apples? A: 🍎🍎🍎 B: 🍎🍎",
+        options: ["Group A", "Group B", "Both equal", "None"],
+        answer: "Group A",
+        explanation: "Group A has 3 apples, B has 2."
+      },
+      {
+        q: "What number comes after 4?",
+        options: ["2", "5", "3", "6"],
+        answer: "5",
+        explanation: "After 4 comes 5 in counting."
+      },
+      {
+        q: "🐶 Count the dogs: 🐶🐶",
+        options: ["3", "4", "2", "1"],
+        answer: "2",
+        explanation: "There are 2 dogs shown."
+      },
+      {
+        q: "Which set has fewer stars? A: ⭐⭐ B: ⭐⭐⭐",
+        options: ["Set A", "Set B", "Both same", "Can't tell"],
+        answer: "Set A",
+        explanation: "2 < 3, so Set A has fewer."
+      },
+      {
+        q: "What number is missing? 5, 6, __, 8",
+        options: ["9", "5", "7", "10"],
+        answer: "7",
+        explanation: "The sequence is increasing by 1."
+      },
+      {
+        level: "Medium",
+        q: "🐘 Which group has more elephants? A: 🐘🐘🐘🐘 B: 🐘🐘🐘",
+        options: ["Group A", "Group B", "Both equal", "Can’t say"],
+        answer: "Group A",
+        explanation: "Group A has 4, Group B has 3."
+      },
+      {
+        level: "Medium",
+        q: "How many legs do 3 dogs have? (Each has 4 legs)",
+        options: ["10", "8", "12", "6"],
+        answer: "12",
+        explanation: "3 × 4 = 12 legs."
+      },
+      {
+        level: "Medium",
+        q: "Which number is greater?",
+        options: ["18", "15", "12", "20"],
+        answer: "20",
+        explanation: "20 is the highest among the options."
+      },
+      {
+        level: "Medium",
+        q: "🎈🎈🎈 + 🎈🎈 = ?",
+        options: ["4", "5", "6", "3"],
+        answer: "5",
+        explanation: "3 + 2 = 5 balloons."
+      },
+
+      // Hard Level
+      {
+        level: "Hard",
+        q: "What is 34 + 25?",
+        options: ["59", "60", "58", "61"],
+        answer: "59",
+        explanation: "34 + 25 = 59"
+      },
+      {
+        level: "Hard",
+        q: "What number comes before 50?",
+        options: ["49", "48", "51", "52"],
+        answer: "49",
+        explanation: "49 comes just before 50."
+      },
+      {
+        level: "Hard",
+        q: "🐢🐢🐢🐢🐢🐢 = ? legs (Each turtle has 4 legs)",
+        options: ["20", "24", "28", "22"],
+        answer: "24",
+        explanation: "6 × 4 = 24 legs."
+      },
+      {
+        level: "Hard",
+        q: "Which number is the smallest?",
+        options: ["37", "29", "48", "50"],
+        answer: "29",
+        explanation: "29 is the smallest."
+      },
+      {
+        level: "Hard",
+        q: "What number is 10 more than 45?",
+        options: ["55", "35", "40", "50"],
+        answer: "55",
+        explanation: "45 + 10 = 55."
+      }
+    ];
+
+    const container = document.getElementById("questions");
+
+    questions.forEach((q, i) => {
+  const div = document.createElement("div");
+  div.className = "question";
+  div.innerHTML = `
+    <h4>Q${i + 1}. ${q.q}</h4>
+    <div class="options">
+      ${q.options.map((opt, j) =>
+        `<label><input type="radio" name="q${i}" value="${opt}"/> ${opt}</label>`
+      ).join("")}
+    </div>
+    <div class="explanation" id="exp${i}" style="display:none;"></div>
+  `;
+  container.appendChild(div);
+});
+
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      let score = 0;
+      let allAnswered = true;
+
+      // Check if all questions are answered
+      questions.forEach((q, i) => {
+        const radios = document.getElementsByName(`q${i}`);
+        let answered = false;
+        radios.forEach(r => { if (r.checked) answered = true; });
+        if (!answered) allAnswered = false;
+      });
+
+      if (!allAnswered) {
+        alert("⚠ Please answer all questions before submitting.");
+        return;
+      }
+
+      // All answered, calculate score
+      questions.forEach((q, i) => {
+        const radios = document.getElementsByName(`q${i}`);
+        let selected = "";
+        radios.forEach(r => { if (r.checked) selected = r.value; });
+        const explanationDiv = document.getElementById(`exp${i}`);
+
+        if (selected === q.answer) {
+          score++;
+          explanationDiv.className = "explanation green";
+        } else {
+          explanationDiv.className = "explanation red";
+        }
+
+        explanationDiv.style.display = "block";
+        explanationDiv.textContent = `Explanation: ${q.explanation}`;
+      });
+
+      const percent = Math.round((score / questions.length) * 100);
+      document.getElementById("score").textContent = `Score: ${percent}% (${score} / ${questions.length})`;
+
+      const ctx = document.getElementById("scoreChart").getContext("2d");
+      new Chart(ctx, {
+        type: "pie",
+        data: {
+          labels: ["Correct", "Incorrect"],
+          datasets: [{
+            data: [score, questions.length - score],
+            backgroundColor: ["#4caf50", "#f44336"]
+          }]
+        }
+      });
+    });
+
+    function goBack() {
+      window.location.href = "Dyscalculia.html";
+    }
+  </script>
+</body>
+</html>

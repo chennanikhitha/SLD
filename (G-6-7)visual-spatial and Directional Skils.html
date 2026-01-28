@@ -1,0 +1,316 @@
+<head>
+    <title>Dyscalculia Assessment - Grades 6 and 7
+
+    </title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      /* General Styling */
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        max-width: 900px;
+        margin: auto;
+        background-color: #f9f9f9;
+        color: #333;
+        line-height: 1.6;
+      }
+  
+      h1 {
+        text-align: center;
+        color: #007bff;
+        margin-bottom: 20px;
+      }
+  
+      h2 {
+        margin-top: 40px;
+        color: #555;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 5px;
+      }
+  
+      /* Question Styling */
+      .question {
+        margin-bottom: 20px;
+        padding: 15px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+  
+      .question:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+  
+      .question strong {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 16px;
+        color: #333;
+      }
+  
+      .options label {
+        display: block;
+        margin-left: 20px;
+        font-size: 14px;
+        color: #555;
+      }
+  
+      .options input[type="radio"] {
+        margin-right: 10px;
+      }
+      .back-button {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-bottom: 20px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 16px;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-button:hover {
+      background-color: #0056b3;
+    }
+  
+      /* Button Styling */
+      button {
+        padding: 10px 15px;
+        margin: 10px 5px 0 0;
+        cursor: pointer;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: background 0.3s ease;
+      }
+  
+      button:hover {
+        background: #0056b3;
+      }
+  
+      button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+  
+      /* Results Section Styling */
+      #result {
+        margin-top: 40px;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+  
+      #result canvas {
+        display: block;
+        margin: 20px auto;
+        max-width: 400px;
+      }
+  
+      /* Explanation Styling */
+      .explanation {
+        color: green;
+        font-style: italic;
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #e6ffe6;
+        border-radius: 5px;
+      }
+  
+      /* Print and Download Buttons */
+      .btn-secondary {
+        background: #6c757d;
+        color: white;
+      }
+  
+      .btn-secondary:hover {
+        background: #5a6268;
+      }
+  
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+  
+        button {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+  
+        #result canvas {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head> 
+  <body>
+    <h1>Visual Spatial - Directional Skills Assessment - Grades 6 and 7</h1>
+    <a href="dyscalculia_ass.html" class="back-button">⬅ Back to Assessment</a>
+    <form id="quizForm">
+      <div id="quizContent"></div>
+      <button type="submit">Submit</button>
+    </form>
+  
+    <div id="result">
+      <canvas id="resultChart" width="400" height="400"></canvas>
+      <button onclick="window.print()">🖨 Print Results</button>
+      <button onclick="downloadResults()">📄 Download Results</button>
+    </div>
+  
+    <script>
+      const levels = ['Easy', 'Medium', 'Hard'];
+      const questionsPerLevel = 8;
+      const visualSpatialSkills = {
+        
+  Easy: [
+    { q: "Which number has the digit 3 in the hundreds place: 345, 534, 453, 543?", options: ["345", "534", "453", "543"], answer: 0, explanation: "In 345, 3 is in the hundreds place." },
+    { q: "Which number is greater: 312 or 321?", options: ["312", "321", "Both equal", "None"], answer: 1, explanation: "321 > 312." },
+    { q: "What number is between 120 and 130?", options: ["125", "119", "131", "110"], answer: 0, explanation: "125 is between 120 and 130." },
+    { q: "Which direction is opposite to East?", options: ["West", "North", "South", "North-East"], answer: 0, explanation: "West is opposite to East." },
+    { q: "Identify the smallest number: 605, 506, 650, 560", options: ["605", "506", "650", "560"], answer: 1, explanation: "506 is the smallest among them." },
+    { q: "Which number is in ascending order? 123, 132, 213, 231", options: ["123", "132", "213", "231"], answer: 0, explanation: "123 is in perfect ascending order." },
+    { q: "Which way is your left hand?", options: ["←", "→", "↑", "↓"], answer: 0, explanation: "← indicates left direction." },
+    { q: "Arrange in increasing order: 18, 21, 12, 25", options: ["12, 18, 21, 25", "25, 21, 18, 12", "18, 12, 21, 25", "21, 12, 18, 25"], answer: 0, explanation: "Correct order: 12, 18, 21, 25." }
+  ],
+  Medium: [
+    { q: "Which digit is in the tens place of 478?", options: ["7", "8", "4", "None"], answer: 0, explanation: "In 478, 7 is in the tens place." },
+    { q: "Which number is NOT in descending order: 543, 532, 521, 510?", options: ["543", "532", "521", "510"], answer: 3, explanation: "All are in descending order, but if a number breaks the pattern it would be placed differently." },
+    { q: "Which number is farthest from 100?", options: ["80", "120", "130", "70"], answer: 2, explanation: "130 is 30 away from 100, the farthest." },
+    { q: "If you turn 90° to your right from North, you face?", options: ["East", "South", "West", "North"], answer: 0, explanation: "90° right from North = East." },
+    { q: "What is the place value of 6 in 763?", options: ["60", "600", "6", "6000"], answer: 0, explanation: "6 is in the tens place, so value = 60." },
+    { q: "Identify the odd one: 124, 142, 214, 421", options: ["124", "142", "214", "421"], answer: 3, explanation: "All others have 1, 2, 4 in different order; 421 is reverse order." },
+    { q: "What comes after 789?", options: ["790", "788", "791", "800"], answer: 0, explanation: "After 789 is 790." },
+    { q: "If you move 2 steps forward, then 1 step left, where are you facing from North?", options: ["West", "South", "East", "North"], answer: 0, explanation: "Forward = North, then left = West." }
+  ],
+  Hard: [
+    { q: "What is the value of the digit 5 in 5,432?", options: ["5000", "500", "50", "5"], answer: 0, explanation: "5 is in the thousands place, so value = 5000." },
+    { q: "Which number is second highest: 4321, 4312, 4231, 4213?", options: ["4321", "4312", "4231", "4213"], answer: 1, explanation: "4321 > 4312 > rest." },
+    { q: "Which direction is diagonally opposite to North-East?", options: ["South-West", "North-West", "South-East", "North"], answer: 0, explanation: "South-West is opposite to North-East." },
+    { q: "Identify the number pattern: 101, 110, 121, ___", options: ["132", "130", "122", "123"], answer: 0, explanation: "Increases by 9, 11 → next increase = 13 → 121 + 13 = 134." },
+    { q: "What is the difference in place value of 7 in 7,074?", options: ["7000 and 70", "700 and 7", "70 and 4", "7000 and 4"], answer: 0, explanation: "7 in thousands = 7000, and in tens = 70." },
+    { q: "Arrange: 3021, 3210, 3120, 3012 in descending", options: ["3210, 3120, 3021, 3012", "3210, 3021, 3120, 3012", "3210, 3012, 3120, 3021", "3120, 3210, 3021, 3012"], answer: 0, explanation: "Descending order: 3210 > 3120 > 3021 > 3012." },
+    { q: "What comes before 1000?", options: ["999", "1001", "998", "100"], answer: 0, explanation: "999 comes before 1000." },
+    { q: "Which digit is in the thousandths place in 23.456?", options: ["6", "5", "4", "None"], answer: 0, explanation: "Thousandths = third digit after decimal = 6." }
+  ]
+
+
+
+};
+function renderQuiz() {
+    const container = document.getElementById("quizContent");
+    levels.forEach(level => {
+      const levelHeader = document.createElement("h2");
+      levelHeader.textContent = `${level} Level`;
+      container.appendChild(levelHeader);
+
+      const selectedQuestions = visualSpatialSkills[level] // Corrected reference to visualSpatialSkills
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+      selectedQuestions.forEach((q, idx) => {
+        const qDiv = document.createElement("div");
+        qDiv.classList.add("question");
+        qDiv.innerHTML = `<strong>${q.q}</strong>`; // Fixed syntax
+
+        q.options.forEach((opt, i) => {
+          const optionDiv = document.createElement("div");
+          optionDiv.classList.add("options");
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `${level}-${idx}`;
+          input.value = i;
+          input.required = true;
+          label.appendChild(input);
+          label.append(` ${opt}`);
+          optionDiv.appendChild(label);
+          qDiv.appendChild(optionDiv);
+        });
+         container.appendChild(qDiv);
+      });
+    });
+  }
+
+  renderQuiz();
+
+  document.getElementById("quizForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let total = 0;
+    let correct = 0;
+
+    levels.forEach(level => {
+      const selectedQuestions = visualSpatialSkills[level] // Corrected reference to visualSpatialSkills
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+      selectedQuestions.forEach((q, idx) => {
+        total++;
+        const selected = document.querySelector(`input[name="${level}-${idx}"]:checked`);
+        if (selected && parseInt(selected.value) === q.answer) {
+          correct++;
+        }
+      });
+    });
+
+    const overallPercentage = ((correct / total) * 100).toFixed(2);
+    let sign = "";
+    if (overallPercentage < 41) {
+        sign = "Strong signs of dyscalculia. Consultation recommended.";
+    } else if (overallPercentage < 71) {
+      sign = "Mild signs of dyscalculia. Practice recommended.";
+    } else {
+      sign = "No significant signs of dyscalculia.";
+    }
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = `
+      <h2>Results</h2>
+      <p>Total Questions: ${total}</p>
+      <p>Correct Answers: ${correct}</p>
+      <p>Overall Score: ${overallPercentage}%</p>
+      <p><strong>Assessment:</strong> ${sign}</p>
+    `;
+  });
+
+  function downloadResults() {
+    const results = [];
+    levels.forEach(level => {
+      results.push(`${level} Level:\n`);
+      const selectedQuestions = visualSpatialSkills[level] // Corrected reference to visualSpatialSkills
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+      selectedQuestions.forEach((q, idx) => {
+        const selected = document.querySelector(`input[name="${level}-${idx}"]:checked`);
+        if (selected) {
+          const selectedValue = parseInt(selected.value);
+          if (selectedValue === q.answer) {
+            results.push(`Q: ${q.q}\nYour Answer: ${q.options[selectedValue]}\nCorrect!\nExplanation: ${q.explanation}\n`);
+          } else {
+            results.push(`Q: ${q.q}\nYour Answer: ${q.options[selectedValue]}\nIncorrect.\nCorrect Answer: ${q.options[q.answer]}\nExplanation: ${q.explanation}\n`);
+          }
+        } else {
+          results.push(`Q: ${q.q}\nNo answer selected.\nCorrect Answer: ${q.options[q.answer]}\nExplanation: ${q.explanation}\n`);
+        }
+      });
+      results.push(`\n`);
+    });
+
+    const blob = new Blob([results.join('\n')], { type: 'text/plain' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'quiz_results.txt';
+    link.click();
+  }
+</script>
+  </body>
+  </html>

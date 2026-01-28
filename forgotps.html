@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login with Forgot Password</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 300px; margin: auto; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        <input type="email" id="email" placeholder="Email" required><br><br>
+        <input type="password" id="password" placeholder="Password" required><br><br>
+        <button onclick="login()">Login</button><br><br>
+        <a href="#" onclick="showResetForm()">Forgot Password?</a>
+
+        <div id="reset-section" class="hidden">
+            <h3>Reset Password</h3>
+            <input type="email" id="resetEmail" placeholder="Enter your email"><br><br>
+            <button onclick="sendResetEmail()">Send Reset Link</button><br><br>
+        </div>
+
+        <p id="message"></p>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCmydKOCvGC40CHlvlGxjc5OMFn83SWACo",
+            authDomain: "login-example-2cece.firebaseapp.com",
+            projectId: "login-example-2cece",
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        function login() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            auth.signInWithEmailAndPassword(email, password)
+                .then(() => {
+                    document.getElementById("message").innerText = "Login successful!";
+                })
+                .catch(error => {
+                    document.getElementById("message").innerText = error.message;
+                });
+        }
+
+        function showResetForm() {
+            document.getElementById("reset-section").classList.remove("hidden");
+        }
+
+        function sendResetEmail() {
+            const resetEmail = document.getElementById("resetEmail").value;
+            auth.sendPasswordResetEmail(resetEmail)
+                .then(() => {
+                    document.getElementById("message").innerText = "Reset link sent! Check your email.";
+                })
+                .catch(error => {
+                    document.getElementById("message").innerText = error.message;
+                });
+        }
+    </script>
+</body>
+</html>
